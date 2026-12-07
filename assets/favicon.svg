@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="138 223 390 433">
+  <defs>
+    <linearGradient id="icon-blue" x1="0" y1="0" x2=".8" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#087df4"/><stop offset="1" stop-color="#0047a5"/>
+    </linearGradient>
+    <clipPath id="icon-eye-clip"><path d="M234 420 Q332 336 430 420 Q332 507 234 420Z"/></clipPath>
+  </defs>
+  <path d="M333 250 499 308 V366 C499 477 437 567 330 628 C225 567 162 477 162 366 V308 Z" fill="#062443" stroke="url(#icon-blue)" stroke-width="18"/>
+  <path d="M333 279 476 328 V369 C476 461 427 541 330 600 C233 541 186 461 186 369 V328 Z" fill="none" stroke="#f4efe6" stroke-width="15"/>
+  <g class="icon-eye">
+    <g clip-path="url(#icon-eye-clip)">
+      <g class="icon-iris">
+        <circle cx="332" cy="418" r="36" fill="#087df4"/>
+        <circle class="icon-pupil" cx="332" cy="418" r="16" fill="#031a32"/>
+        <circle cx="349" cy="401" r="11" fill="#f4efe6"/>
+      </g>
+    </g>
+    <path d="M217 418 Q331 302 447 418 Q430 420 411 407 Q332 348 253 407 Q235 420 217 418Z" fill="#f4efe6"/>
+    <path d="M229 430 Q245 430 253 420 Q332 497 412 420 Q420 430 436 430 Q332 527 229 430Z" fill="#f4efe6"/>
+  </g>
+</svg>

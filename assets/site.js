@@ -1,0 +1,144 @@
+const $ = (selector) => document.querySelector(selector);
+const root = document.documentElement;
+
+/* ---------- Light / dark theme ---------- */
+const themeButton = $('#theme');
+
+function setTheme(dark) {
+  root.dataset.theme = dark ? 'dark' : 'light';
+  themeButton.textContent = dark ? '☼' : '☾';
+  themeButton.setAttribute('aria-pressed', String(dark));
+}
+
+let startDark = false;
+try {
+  startDark = localStorage.getItem('dcw-theme') === 'dark';
+} catch {
+  // Storage can be unavailable; the site still works in light mode.
+}
+setTheme(startDark);
+
+themeButton.addEventListener('click', () => {
+  setTheme(root.dataset.theme !== 'dark');
+  try {
+    localStorage.setItem('dcw-theme', root.dataset.theme);
+  } catch {
+    // The active theme still works when storage is unavailable.
+  }
+});
+
+/* ---------- Mobile menu ---------- */
+const menuButton = $('#menu');
+const nav = $('#nav');
+
+function setMenu(open) {
+  nav.classList.toggle('open', open);
+  menuButton.setAttribute('aria-expanded', String(open));
+  menuButton.textContent = open ? 'Close' : 'Menu';
+}
+
+menuButton.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
+nav.addEventListener('click', () => setMenu(false));
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape') setMenu(false);
+});
+
+/* ---------- State requirements (Encryption page) ----------
+   Add a state by adding an entry keyed by its name: [area, citation, description]. */
+const stateLaws = {
+  Colorado: [
+    ['Radio', 'C.R.S. 24-6-502', 'A law enforcement agency that encrypts all of its radio communications must create a communications access policy, in collaboration with Colorado-based media outlets, that governs media access to its radio traffic.'],
+    ['IT', 'C.R.S. 6-1-713.5 (businesses) · 24-73-102 (government)', 'Organizations holding Coloradans’ personal identifying information must maintain reasonable security procedures and practices appropriate to the information and the size of the organization.'],
+    ['IT', 'C.R.S. 6-1-716 (businesses) · 24-73-103 (government)', 'Breach notification law. A breach of encrypted data still must be disclosed if the encryption key or other means to decrypt it was also taken. Notice to affected residents is due within 30 days.']
+  ]
+};
+const stateNames = 'Alabama|Alaska|Arizona|Arkansas|California|Colorado|Connecticut|Delaware|Florida|Georgia|Hawaii|Idaho|Illinois|Indiana|Iowa|Kansas|Kentucky|Louisiana|Maine|Maryland|Massachusetts|Michigan|Minnesota|Mississippi|Missouri|Montana|Nebraska|Nevada|New Hampshire|New Jersey|New Mexico|New York|North Carolina|North Dakota|Ohio|Oklahoma|Oregon|Pennsylvania|Rhode Island|South Carolina|South Dakota|Tennessee|Texas|Utah|Vermont|Virginia|Washington|West Virginia|Wisconsin|Wyoming'.split('|');
+
+const statePicker = $('#state');
+if (statePicker) {
+  const panel = $('#panel');
+
+  function element(tag, text, className) {
+    const node = document.createElement(tag);
+    node.textContent = text;
+    if (className) node.className = className;
+    return node;
+  }
+
+  function showState() {
+    const state = statePicker.value;
+    panel.replaceChildren(element('h3', state));
+    if (!stateLaws[state]) {
+      panel.append(element('p', `Our summary for ${state} is in progress. Contact us and we’ll walk through your state’s requirements with you.`));
+      return;
+    }
+    for (const [area, citation, description] of stateLaws[state]) {
+      const row = element('div', '', 'law-row');
+      row.append(element('small', area), element('b', citation), element('p', description));
+      panel.append(row);
+    }
+  }
+
+  for (const name of stateNames) statePicker.add(new Option(name, name));
+  statePicker.value = 'Colorado';
+  statePicker.addEventListener('change', showState);
+  showState();
+}
+
+/* ---------- Logo eye: follows the cursor, blinks on click ---------- */
+const logo = $('.dcwlogo');
+if (logo) {
+  const eye = logo.querySelector('.dcw-eye');
+  const pupil = eye.querySelector('.dcw-pupil');
+  const iris = eye.querySelector('.dcw-iris');
+  const eyeCenterX = pupil.cx.baseVal.value;
+  const eyeCenterY = pupil.cy.baseVal.value;
+  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const maxTravel = 15;
+  let latestPointer;
+  let pendingFrame = null;
+  let blink;
+
+  function updatePupil() {
+    pendingFrame = null;
+    const matrix = logo.getScreenCTM();
+    if (!matrix || !latestPointer || motion.matches) return;
+
+    const target = new DOMPoint(latestPointer.clientX, latestPointer.clientY).matrixTransform(matrix.inverse());
+    const dx = (target.x - eyeCenterX) / 7;
+    const dy = (target.y - eyeCenterY) / 7;
+    const scale = Math.min(1, maxTravel / (Math.hypot(dx, dy) || 1));
+    iris.setAttribute('transform', `translate(${dx * scale} ${dy * scale})`);
+  }
+
+  function centerPupil() {
+    latestPointer = null;
+    if (pendingFrame !== null) cancelAnimationFrame(pendingFrame);
+    pendingFrame = null;
+    iris.removeAttribute('transform');
+  }
+
+  document.addEventListener('pointermove', (event) => {
+    if (motion.matches || event.pointerType === 'touch') return;
+    latestPointer = event;
+    if (pendingFrame === null) pendingFrame = requestAnimationFrame(updatePupil);
+  }, { passive: true });
+
+  document.documentElement.addEventListener('pointerleave', centerPupil);
+  window.addEventListener('blur', centerPupil);
+  motion.addEventListener('change', () => {
+    centerPupil();
+    blink?.cancel();
+  });
+
+  document.addEventListener('click', () => {
+    if (motion.matches) return;
+    blink?.cancel();
+    blink = eye.animate([
+      { transform: 'scaleY(1)', offset: 0, easing: 'ease-in-out' },
+      { transform: 'scaleY(.06)', offset: .4 },
+      { transform: 'scaleY(.06)', offset: .6, easing: 'ease-in-out' },
+      { transform: 'scaleY(1)', offset: 1 }
+    ], { duration: 280 });
+  });
+}

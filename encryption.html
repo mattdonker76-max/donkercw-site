@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Encryption Readiness Assessments | Donker Cyber Works</title>
+  <meta name="description" content="Encryption readiness assessments for radio, IT and OT systems, checked against federal and state requirements, with a prioritized roadmap.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <div class="wrap">
+      <a class="brand" href="index.html">
+        <svg aria-hidden="true" width="36" height="40" viewBox="138 223 390 433">
+          <defs>
+            <linearGradient id="mini-blue" x1="0" y1="0" x2=".8" y2="1" gradientUnits="objectBoundingBox">
+              <stop stop-color="#087df4"/><stop offset="1" stop-color="#0047a5"/>
+            </linearGradient>
+            <clipPath id="mini-eye-clip"><path d="M234 420 Q332 336 430 420 Q332 507 234 420Z"/></clipPath>
+          </defs>
+          <path d="M333 250 499 308 V366 C499 477 437 567 330 628 C225 567 162 477 162 366 V308 Z" fill="#062443" stroke="url(#mini-blue)" stroke-width="18"/>
+          <path d="M333 279 476 328 V369 C476 461 427 541 330 600 C233 541 186 461 186 369 V328 Z" fill="none" stroke="#f4efe6" stroke-width="15"/>
+          <g class="mini-eye">
+            <g clip-path="url(#mini-eye-clip)">
+              <g class="mini-iris">
+                <circle cx="332" cy="418" r="36" fill="#087df4"/>
+                <circle class="mini-pupil" cx="332" cy="418" r="16" fill="#031a32"/>
+                <circle cx="349" cy="401" r="11" fill="#f4efe6"/>
+              </g>
+            </g>
+            <path d="M217 418 Q331 302 447 418 Q430 420 411 407 Q332 348 253 407 Q235 420 217 418Z" fill="#f4efe6"/>
+            <path d="M229 430 Q245 430 253 420 Q332 497 412 420 Q420 430 436 430 Q332 527 229 430Z" fill="#f4efe6"/>
+          </g>
+        </svg>
+        <span>Donker <em>Cyber Works</em></span>
+      </a>
+      <button id="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+      <nav id="nav" aria-label="Main navigation">
+        <a href="index.html#services">Services</a>
+        <a href="encryption.html" aria-current="page">Encryption</a>
+        <a href="tools.html">Tools</a>
+        <a href="index.html#experience">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <button id="theme" type="button" aria-label="Switch color theme"></button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero page-hero">
+      <div class="wrap">
+        <div class="copy">
+          <small>Radio · IT · OT</small>
+          <h1>Encryption readiness assessments</h1>
+          <p>Know exactly where your encryption stands, and what it will take to close the gaps, before you commit budget. We assess your radio systems, IT networks and operational technology against the requirements that apply to you, then hand you a clear, prioritized plan.</p>
+          <div class="button-row">
+            <a class="button" href="mailto:info@donkercw.com?subject=Encryption%20readiness%20assessment">Request an assessment</a>
+            <a class="button ghost" href="#laws">See the requirements</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section scope" id="scope">
+      <div class="wrap">
+        <div class="intro">
+          <h2>What we assess</h2>
+          <p>Most organizations encrypt some things well and miss others entirely. We look at all three areas together, because the gaps usually sit where they meet.</p>
+        </div>
+        <div class="cards">
+          <article>
+            <small>01</small>
+            <h3>Radio</h3>
+            <ul>
+              <li>Portables, mobiles and consoles checked for encryption capability, firmware and licensing</li>
+              <li>Key generation, loading, rotation and over-the-air rekeying</li>
+              <li>Impact on mutual-aid partners and regional or statewide systems</li>
+              <li>Which talkgroups to encrypt, and media and public access policy</li>
+            </ul>
+          </article>
+          <article>
+            <small>02</small>
+            <h3>IT</h3>
+            <ul>
+              <li>Data at rest on servers, endpoints, backups and cloud services</li>
+              <li>Data in transit across internal and external networks</li>
+              <li>Use of validated cryptographic modules where required</li>
+              <li>Key and certificate management</li>
+            </ul>
+          </article>
+          <article>
+            <small>03</small>
+            <h3>OT</h3>
+            <ul>
+              <li>Links between control centers, sites and field devices</li>
+              <li>Vendor and remote access paths into control networks</li>
+              <li>Which industrial protocols and devices can support encryption</li>
+              <li>Where safety and timing limits call for other protections</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section laws" id="laws">
+      <div class="wrap">
+        <div class="intro">
+          <h2>Requirements that may apply to you</h2>
+          <p>Encryption rules come from several directions at once. Here are the main federal requirements, followed by state law. Which ones apply depends on your sector and the data you handle.</p>
+        </div>
+        <h3>Federal</h3>
+        <details>
+          <summary>FBI CJIS Security Policy</summary>
+          <p>Criminal justice information leaving a physically secure location must be encrypted with FIPS-validated cryptography. This covers radio traffic that carries it, and older radio ciphers such as DES and ADP don’t meet the standard.</p>
+        </details>
+        <details>
+          <summary>HIPAA Security Rule</summary>
+          <p>Encryption of electronic health information at rest and in transit is “addressable”: implement it, or document why an equivalent alternative is reasonable. A proposed update would tighten this; final action is projected for July 2027.</p>
+        </details>
+        <details>
+          <summary>FTC Safeguards Rule (GLBA)</summary>
+          <p>Covered financial institutions must encrypt customer information at rest and in transit over external networks, or use compensating controls approved by their Qualified Individual.</p>
+        </details>
+        <details>
+          <summary>DFARS 7012 / NIST SP 800-171</summary>
+          <p>Defense contractors handling controlled unclassified information must protect its confidentiality with FIPS-validated cryptography.</p>
+        </details>
+        <details>
+          <summary>NERC CIP-012</summary>
+          <p>Electric utilities must protect real-time data sent between bulk electric system control centers against unauthorized disclosure and modification, typically with encryption.</p>
+        </details>
+        <details>
+          <summary>FIPS 140-3</summary>
+          <p>Federal systems, and many contracts and policies that follow them, require cryptographic modules validated under the federal standard.</p>
+        </details>
+        <h3>State</h3>
+        <label for="state">Choose a state</label>
+        <select id="state"></select>
+        <div aria-live="polite" id="panel"></div>
+        <p class="note">This summary is general information, not legal advice. Laws change; confirm current requirements with your counsel.</p>
+      </div>
+    </section>
+
+    <section class="section approach" id="approach">
+      <div class="wrap">
+        <div class="intro">
+          <h2>How it works</h2>
+        </div>
+        <div class="steps">
+          <article>
+            <small>01</small>
+            <h3>Kickoff</h3>
+            <p>Confirm scope, systems, goals and points of contact.</p>
+          </article>
+          <article>
+            <small>02</small>
+            <h3>Site survey</h3>
+            <p>Inventory equipment and review configurations on-site.</p>
+          </article>
+          <article>
+            <small>03</small>
+            <h3>Analysis</h3>
+            <p>Map gaps against the requirements that apply to you.</p>
+          </article>
+          <article>
+            <small>04</small>
+            <h3>Report</h3>
+            <p>Findings and a prioritized, budget-ready roadmap.</p>
+          </article>
+          <article>
+            <small>05</small>
+            <h3>Briefing</h3>
+            <p>Walk leadership through the results and options.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section contact" id="contact">
+      <div class="wrap">
+        <div>
+          <h2>Let’s talk about your requirements.</h2>
+          <p>Tell us about your agency or organization, the systems involved, and what you need to get done.</p>
+        </div>
+        <div>
+          <a class="button" href="mailto:info@donkercw.com?subject=Encryption%20readiness%20assessment">Email Donker Cyber Works</a>
+          <p>info@donkercw.com</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <svg aria-hidden="true" width="36" height="40" viewBox="138 223 390 433">
+      <defs>
+        <linearGradient id="foot-blue" x1="0" y1="0" x2=".8" y2="1" gradientUnits="objectBoundingBox">
+          <stop stop-color="#087df4"/><stop offset="1" stop-color="#0047a5"/>
+        </linearGradient>
+        <clipPath id="foot-eye-clip"><path d="M234 420 Q332 336 430 420 Q332 507 234 420Z"/></clipPath>
+      </defs>
+      <path d="M333 250 499 308 V366 C499 477 437 567 330 628 C225 567 162 477 162 366 V308 Z" fill="#062443" stroke="url(#foot-blue)" stroke-width="18"/>
+      <path d="M333 279 476 328 V369 C476 461 427 541 330 600 C233 541 186 461 186 369 V328 Z" fill="none" stroke="#f4efe6" stroke-width="15"/>
+      <g class="foot-eye">
+        <g clip-path="url(#foot-eye-clip)">
+          <g class="foot-iris">
+            <circle cx="332" cy="418" r="36" fill="#087df4"/>
+            <circle class="foot-pupil" cx="332" cy="418" r="16" fill="#031a32"/>
+            <circle cx="349" cy="401" r="11" fill="#f4efe6"/>
+          </g>
+        </g>
+        <path d="M217 418 Q331 302 447 418 Q430 420 411 407 Q332 348 253 407 Q235 420 217 418Z" fill="#f4efe6"/>
+        <path d="M229 430 Q245 430 253 420 Q332 497 412 420 Q420 430 436 430 Q332 527 229 430Z" fill="#f4efe6"/>
+      </g>
+    </svg>
+    <span>© 2026 Donker Cyber Works LLC · Colorado</span>
+  </footer>
+
+  <script src="assets/site.js"></script>
+</body>
+</html>
