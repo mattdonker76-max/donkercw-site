@@ -321,6 +321,7 @@ article p:last-child { margin: 0; }
   font-weight: 500;
   color: var(--accent);
   margin-top: 8px;
+  text-wrap: balance;
 }
 .service p { grid-area: 1/2/4/3; margin: auto 0; }
 .more {
@@ -365,7 +366,8 @@ article p:last-child { margin: 0; }
 
 /* How we work / How it works */
 .approach, .laws, .osint { border-top: 1px solid var(--line); padding: 50px 0; }
-.steps { grid-template-columns: repeat(5, 1fr); gap: 0; }
+.steps { grid-template-columns: repeat(var(--steps, 5), 1fr); gap: 0; }
+.steps.four { --steps: 4; }
 .steps article {
   padding: 4px 20px;
   border: 0;
@@ -416,6 +418,62 @@ select { margin: 0 0 18px 14px; }
 .apps .cards { grid-template-columns: 1fr 1fr; }
 .osint .cards { display: block; }
 
+/* ---------- Service pages (GRC, and any service added later) ---------- */
+.split { border-top: 1px solid var(--line); }
+.hero + .split { border-top: 0; }
+.split .wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 30%) minmax(0, 1fr);
+  column-gap: 26px;
+  align-items: start;
+}
+.split ul {
+  columns: 2;
+  column-gap: 44px;
+  margin: 8px 0 0;
+}
+.split li {
+  margin: 0 0 12px;
+  break-inside: avoid;
+  font-size: 1.07rem;
+}
+.get h3 { margin-bottom: 9px; }
+.rules {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  margin-top: 36px;
+}
+.rules > div {
+  background: var(--soft);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 9px 9px 0;
+  padding: clamp(18px, 1.7vw, 26px);
+}
+.rules h3 {
+  font-size: clamp(1.2rem, 1.45vw, 1.45rem);
+  line-height: 1.22;
+  letter-spacing: -.01em;
+}
+.rules p { margin-top: 10px; }
+.strip { border-top: 1px solid var(--line); padding: 26px 0 20px; }
+.strip ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  list-style: none;
+  padding: 0;
+  margin: 14px 0 0;
+}
+.strip li {
+  margin: 0;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  padding: 7px 15px;
+  color: var(--ink);
+  font-weight: 500;
+}
+
 /* ---------- Responsive ---------- */
 @media (max-width: 70rem) {
   .metrics > div { padding-left: 1.5%; gap: 6px; }
@@ -445,6 +503,9 @@ select { margin: 0 0 18px 14px; }
     column-gap: 14px;
   }
   .steps { grid-template-columns: repeat(2, 1fr); gap: 22px; }
+  .split .wrap { display: block; }
+  .split ul { columns: 1; margin-top: 16px; }
+  .rules { grid-template-columns: 1fr; margin-top: 28px; }
   .intro { display: block; }
   .intro p { margin-top: 12px; }
   .brand { font-size: 1.16rem; }
