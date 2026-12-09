@@ -10,6 +10,17 @@ folder is what GitHub Pages serves.
 | `grc.html` | GRC artifact support |
 | `tools.html` | Tools |
 | `assets/site.css`, `assets/site.js` | Styles and script shared by every page |
+| `sitemap.xml`, `robots.txt` | Tell search engines which pages to index |
+| `assets/og-image.jpg` | Picture shown when a page link is shared |
+
+## Turn on Google Analytics
+
+1. Open `assets/site.js`.
+2. Near the top, find `const GA_MEASUREMENT_ID = '';`
+3. Paste your Measurement ID between the quotes, for example `'G-AB12CD34EF'`.
+4. Commit the change.
+
+Every click on a booking button or link then sends a `schedule_click` event.
 
 ## Add a service
 
@@ -44,3 +55,10 @@ A service is two things: a card on the home page, and its own page.
    ```
 
 3. On the new page only, move `aria-current="page"` from the GRC link to the new link.
+
+### 4. Tell search engines
+
+1. Open `sitemap.xml`.
+2. Copy one whole `<url>` block and change the address to the new page.
+3. In the new page's `<head>`, change the `canonical`, `og:url`, `og:title`,
+   `og:description`, `twitter:title` and `twitter:description` lines to match it.

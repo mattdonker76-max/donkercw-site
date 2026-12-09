@@ -1,3 +1,33 @@
+/* ---------- Google Analytics 4 ----------
+   Paste the Measurement ID from Google Analytics between the quotes,
+   for example 'G-AB12CD34EF'. While it is empty, nothing is sent to Google. */
+const GA_MEASUREMENT_ID = '';
+
+window.dataLayer = window.dataLayer || [];
+function gtag() { window.dataLayer.push(arguments); }
+
+if (GA_MEASUREMENT_ID) {
+  const tag = document.createElement('script');
+  tag.async = true;
+  tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(GA_MEASUREMENT_ID);
+  document.head.append(tag);
+  gtag('js', new Date());
+  gtag('config', GA_MEASUREMENT_ID);
+}
+
+/* Every booking button or link sends a "schedule_click" event,
+   recording which button was clicked and on which page. */
+document.addEventListener('click', (event) => {
+  const link = event.target.closest('a[href*="contact.html#meeting"], a[href*="calendar.google.com/calendar/appointments"]');
+  if (!link) return;
+  gtag('event', 'schedule_click', {
+    link_text: link.textContent.trim(),
+    link_url: link.href,
+    page_location: location.href,
+    transport_type: 'beacon'
+  });
+});
+
 const $ = (selector) => document.querySelector(selector);
 const root = document.documentElement;
 
