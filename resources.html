@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Resources | Donker Cyber Works</title>
+  <meta name="description" content="Official cybersecurity sources for encryption and GRC work, plus a live list of the newest known exploited vulnerabilities.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/logo.png">
+  <link rel="canonical" href="https://donkercw.com/resources.html">
+  <meta name="theme-color" content="#0b263f">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Donker Cyber Works">
+  <meta property="og:title" content="Resources | Donker Cyber Works">
+  <meta property="og:description" content="Official cybersecurity sources for encryption and GRC work, plus a live list of the newest known exploited vulnerabilities.">
+  <meta property="og:url" content="https://donkercw.com/resources.html">
+  <meta property="og:image" content="https://donkercw.com/assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Donker Cyber Works shield logo with the text AI-driven cybersecurity services">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Resources | Donker Cyber Works">
+  <meta name="twitter:description" content="Official cybersecurity sources for encryption and GRC work, plus a live list of the newest known exploited vulnerabilities.">
+  <meta name="twitter:image" content="https://donkercw.com/assets/og-image.jpg">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "url": "https://donkercw.com/resources.html",
+    "name": "Resources | Donker Cyber Works",
+    "description": "Official cybersecurity sources for encryption and GRC work, plus a live list of the newest known exploited vulnerabilities.",
+    "publisher": {
+      "@id": "https://donkercw.com/#organization"
+    }
+  }
+  </script>
+  <!-- Google Analytics 4: the Measurement ID (G-XXXXXXXXXX) is set in ONE place,
+       at the top of assets/site.js. Analytics stays off until it is filled in. -->
+  <link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <div class="wrap">
+      <a class="brand" href="index.html">
+        <svg aria-hidden="true" width="36" height="40" viewBox="138 223 390 433">
+          <defs>
+            <linearGradient id="mini-blue" x1="0" y1="0" x2=".8" y2="1" gradientUnits="objectBoundingBox">
+              <stop stop-color="#087df4"/><stop offset="1" stop-color="#0047a5"/>
+            </linearGradient>
+            <clipPath id="mini-eye-clip"><path d="M234 420 Q332 336 430 420 Q332 507 234 420Z"/></clipPath>
+          </defs>
+          <path d="M333 250 499 308 V366 C499 477 437 567 330 628 C225 567 162 477 162 366 V308 Z" fill="#062443" stroke="url(#mini-blue)" stroke-width="18"/>
+          <path d="M333 279 476 328 V369 C476 461 427 541 330 600 C233 541 186 461 186 369 V328 Z" fill="none" stroke="#f4efe6" stroke-width="15"/>
+          <g class="mini-eye">
+            <g clip-path="url(#mini-eye-clip)">
+              <g class="mini-iris">
+                <circle cx="332" cy="418" r="36" fill="#087df4"/>
+                <circle class="mini-pupil" cx="332" cy="418" r="16" fill="#031a32"/>
+                <circle cx="349" cy="401" r="11" fill="#f4efe6"/>
+              </g>
+            </g>
+            <path d="M217 418 Q331 302 447 418 Q430 420 411 407 Q332 348 253 407 Q235 420 217 418Z" fill="#f4efe6"/>
+            <path d="M229 430 Q245 430 253 420 Q332 497 412 420 Q420 430 436 430 Q332 527 229 430Z" fill="#f4efe6"/>
+          </g>
+        </svg>
+        <span>Donker <em>Cyber Works</em></span>
+      </a>
+      <button id="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+      <nav id="nav" aria-label="Main navigation">
+        <a href="assessments.html">Assessments</a>
+        <a href="grc.html">GRC</a>
+        <a href="tools.html">Tools</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <button id="theme" type="button" aria-label="Switch color theme"></button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero page-hero">
+      <div class="wrap">
+        <div class="copy">
+          <small>Resources</small>
+          <h1>Resources</h1>
+          <p>The official sources behind our work, and a live view of the security flaws attackers are using right now.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section watch" id="threat-watch">
+      <div class="wrap">
+        <div class="intro">
+          <h2>Threat watch</h2>
+          <p>The five newest entries in CISA’s Known Exploited Vulnerabilities catalog: security flaws that attackers are actively using. This list updates itself.</p>
+        </div>
+        <!-- Filled in by assets/site.js from CISA’s public data. -->
+        <ol id="kev" class="kev" hidden></ol>
+        <p class="note" id="kev-status" aria-live="polite">Loading the latest entries…</p>
+        <noscript><p class="note">The live list needs JavaScript. <a class="mail" href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener">See the full catalog at CISA</a>.</p></noscript>
+        <p class="note">Source: <a class="mail" href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener">CISA Known Exploited Vulnerabilities Catalog</a>.</p>
+      </div>
+    </section>
+
+    <section class="section split sources" id="encryption-sources">
+      <div class="wrap">
+        <h2>Encryption</h2>
+        <ul>
+          <li><a class="mail" href="https://le.fbi.gov/cjis-division/cjis-security-policy-resource-center" target="_blank" rel="noopener">FBI CJIS Security Policy</a><span>Security requirements for systems that handle criminal justice information.</span></li>
+          <li><a class="mail" href="https://www.cisa.gov/encryption" target="_blank" rel="noopener">CISA encryption guidance for public safety radio</a><span>When to encrypt radio traffic and how to manage the keys.</span></li>
+          <li><a class="mail" href="https://csrc.nist.gov/projects/cryptographic-module-validation-program" target="_blank" rel="noopener">NIST Cryptographic Module Validation Program</a><span>Check whether an encryption product is validated to FIPS 140-3.</span></li>
+          <li><a class="mail" href="https://csrc.nist.gov/pubs/sp/800/82/r3/final" target="_blank" rel="noopener">NIST SP 800-82, Guide to Operational Technology Security</a><span>Securing industrial and control systems.</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section split sources" id="grc-sources">
+      <div class="wrap">
+        <h2>GRC and assessments</h2>
+        <ul>
+          <li><a class="mail" href="https://csrc.nist.gov/publications/detail/sp/800-37/rev-2/final" target="_blank" rel="noopener">NIST SP 800-37, Risk Management Framework</a><span>The steps from categorizing a system to authorizing and monitoring it.</span></li>
+          <li><a class="mail" href="https://csrc.nist.gov/publications/detail/sp/800-53/rev-5/final" target="_blank" rel="noopener">NIST SP 800-53, Security and Privacy Controls</a><span>The control catalog behind RMF, FedRAMP and GovRAMP.</span></li>
+          <li><a class="mail" href="https://csrc.nist.gov/publications/detail/sp/800-171/rev-2/final" target="_blank" rel="noopener">NIST SP 800-171, Protecting Controlled Unclassified Information</a><span>The requirements behind CMMC Level 2.</span></li>
+          <li><a class="mail" href="https://dodcio.defense.gov/CMMC/" target="_blank" rel="noopener">CMMC program</a><span>Current program status from the Department of War CIO.</span></li>
+          <li><a class="mail" href="https://www.fedramp.gov/" target="_blank" rel="noopener">FedRAMP</a><span>Authorization for cloud services sold to federal agencies.</span></li>
+          <li><a class="mail" href="https://govramp.org/" target="_blank" rel="noopener">GovRAMP</a><span>Authorization for cloud services sold to state and local government.</span></li>
+          <li><a class="mail" href="https://www.hhs.gov/hipaa/for-professionals/security/guidance/guidance-risk-analysis/index.html" target="_blank" rel="noopener">HHS guidance on HIPAA risk analysis</a><span>What the Security Rule expects from a risk analysis.</span></li>
+          <li><a class="mail" href="https://www.pcisecuritystandards.org/" target="_blank" rel="noopener">PCI Security Standards Council</a><span>The PCI DSS standard and its self-assessment questionnaires.</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section split sources" id="threat-sources">
+      <div class="wrap">
+        <h2>Threat information</h2>
+        <ul>
+          <li><a class="mail" href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener">CISA Known Exploited Vulnerabilities Catalog</a><span>The full list behind Threat watch.</span></li>
+          <li><a class="mail" href="https://www.cisa.gov/news-events/cybersecurity-advisories" target="_blank" rel="noopener">CISA cybersecurity advisories</a><span>Alerts and advisories as CISA issues them.</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section contact" id="contact">
+      <div class="wrap">
+        <div>
+          <h2>Let’s talk about your requirements.</h2>
+          <p>Tell us about your agency or organization, the systems involved, and what you need to get done.</p>
+        </div>
+        <div>
+          <a class="button" href="contact.html#meeting">Book a consultation</a>
+          <p>or email <a class="mail" href="mailto:info@donkercw.com?subject=Project%20inquiry">info@donkercw.com</a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <svg aria-hidden="true" width="36" height="40" viewBox="138 223 390 433">
+      <defs>
+        <linearGradient id="foot-blue" x1="0" y1="0" x2=".8" y2="1" gradientUnits="objectBoundingBox">
+          <stop stop-color="#087df4"/><stop offset="1" stop-color="#0047a5"/>
+        </linearGradient>
+        <clipPath id="foot-eye-clip"><path d="M234 420 Q332 336 430 420 Q332 507 234 420Z"/></clipPath>
+      </defs>
+      <path d="M333 250 499 308 V366 C499 477 437 567 330 628 C225 567 162 477 162 366 V308 Z" fill="#062443" stroke="url(#foot-blue)" stroke-width="18"/>
+      <path d="M333 279 476 328 V369 C476 461 427 541 330 600 C233 541 186 461 186 369 V328 Z" fill="none" stroke="#f4efe6" stroke-width="15"/>
+      <g class="foot-eye">
+        <g clip-path="url(#foot-eye-clip)">
+          <g class="foot-iris">
+            <circle cx="332" cy="418" r="36" fill="#087df4"/>
+            <circle class="foot-pupil" cx="332" cy="418" r="16" fill="#031a32"/>
+            <circle cx="349" cy="401" r="11" fill="#f4efe6"/>
+          </g>
+        </g>
+        <path d="M217 418 Q331 302 447 418 Q430 420 411 407 Q332 348 253 407 Q235 420 217 418Z" fill="#f4efe6"/>
+        <path d="M229 430 Q245 430 253 420 Q332 497 412 420 Q420 430 436 430 Q332 527 229 430Z" fill="#f4efe6"/>
+      </g>
+    </svg>
+    <span>© 2026 Donker Cyber Works LLC · Colorado</span>
+    <a class="foot-link" href="tel:+17198221684">(719) 822-1684</a>
+    <a class="foot-link" href="resources.html">Resources</a>
+    <a class="foot-link" href="privacy.html">Privacy</a>
+  </footer>
+
+  <script src="assets/site.js"></script>
+</body>
+</html>

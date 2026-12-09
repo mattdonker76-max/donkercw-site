@@ -104,6 +104,70 @@ if (messageForm) {
   });
 }
 
+/* ---------- Threat watch (Resources page) ----------
+   Shows the five newest entries in CISA's Known Exploited Vulnerabilities
+   catalog. The data comes from CISA's own public copy on GitHub
+   (github.com/cisagov/kev-data), so the list updates itself. */
+const kevList = $('#kev');
+if (kevList) {
+  const KEV_DATA = 'https://raw.githubusercontent.com/cisagov/kev-data/main/known_exploited_vulnerabilities.json';
+  const kevStatus = $('#kev-status');
+
+  const make = (tag, text, attributes) => {
+    const node = document.createElement(tag);
+    if (text) node.textContent = text;
+    for (const name in attributes) node.setAttribute(name, attributes[name]);
+    return node;
+  };
+  // "2026-12-07" -> "Dec 7, 2026"; anything else -> ''
+  const readable = (value) => {
+    const parts = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(value));
+    if (!parts) return '';
+    return new Date(Date.UTC(+parts[1], parts[2] - 1, +parts[3]))
+      .toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+  };
+
+  const giveUp = new AbortController();
+  const timer = setTimeout(() => giveUp.abort(), 10000);
+
+  fetch(KEV_DATA, { signal: giveUp.signal })
+    .then((response) => {
+      if (!response.ok) throw new Error('Feed not available');
+      return response.json();
+    })
+    .then((catalog) => {
+      const newest = catalog.vulnerabilities
+        .filter((flaw) => /^CVE-\d{4}-\d{4,}$/.test(flaw.cveID) && readable(flaw.dateAdded))
+        .sort((a, b) => String(b.dateAdded).localeCompare(String(a.dateAdded)))
+        .slice(0, 5);
+      if (!newest.length) throw new Error('Feed is empty');
+
+      kevList.replaceChildren(...newest.map((flaw) => {
+        const row = make('li');
+        const name = make('span', String(flaw.vulnerabilityName || flaw.product || '').slice(0, 220));
+        if (flaw.knownRansomwareCampaignUse === 'Known') name.append(make('em', 'Ransomware'));
+        row.append(
+          make('time', 'Added ' + readable(flaw.dateAdded), { datetime: String(flaw.dateAdded).slice(0, 10) }),
+          make('a', flaw.cveID, { href: 'https://www.cve.org/CVERecord?id=' + flaw.cveID, target: '_blank', rel: 'noopener' }),
+          name
+        );
+        return row;
+      }));
+      kevList.hidden = false;
+      const total = Number(catalog.count) > 0 ? Number(catalog.count).toLocaleString('en-US') + ' flaws in the catalog. ' : '';
+      const updated = readable(catalog.dateReleased);
+      kevStatus.textContent = total + (updated ? 'Catalog last updated ' + updated + '.' : '');
+    })
+    .catch(() => {
+      kevStatus.replaceChildren(
+        'The live list isn’t available right now. ',
+        make('a', 'See the full catalog at CISA', { class: 'mail', href: 'https://www.cisa.gov/known-exploited-vulnerabilities-catalog', target: '_blank', rel: 'noopener' }),
+        '.'
+      );
+    })
+    .finally(() => clearTimeout(timer));
+}
+
 /* ---------- State requirements (Encryption page) ----------
    Add a state by adding an entry keyed by its name: [area, citation, description]. */
 const stateLaws = {

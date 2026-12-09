@@ -523,6 +523,51 @@ form .button:disabled { opacity: .6; cursor: default; }
 .mail:hover { text-decoration: underline; }
 .strip a:hover { color: var(--accent); }
 
+/* ---------- dScribe and Resources pages ---------- */
+.bridge { border-top: 1px solid var(--line); }
+.bridge .rules { margin-top: 0; }
+.osint .more { display: inline-block; }
+.sources ul { list-style: none; padding: 0; }
+.sources li span {
+  display: block;
+  margin-top: 2px;
+  font-size: .95rem;
+  color: var(--muted);
+}
+.kev {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.kev li {
+  display: grid;
+  grid-template-columns: 9.5em 11em minmax(0, 1fr);
+  gap: 4px 18px;
+  align-items: baseline;
+  margin: 0;
+  padding: 14px 20px;
+  border-top: 1px solid var(--line);
+}
+.kev li:first-child { border-top: 0; }
+.kev time { color: var(--muted); font-size: .95rem; white-space: nowrap; }
+.kev a { font-weight: 600; color: var(--accent); }
+.kev a:hover { text-decoration: underline; }
+.kev em {
+  font-style: normal;
+  font-size: .74rem;
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--accent);
+  border: 1px solid currentColor;
+  border-radius: 4px;
+  padding: 1px 6px;
+  margin-left: 8px;
+}
+
 /* ---------- Privacy page and footer link ---------- */
 .policy .wrap { max-width: 820px; }
 .policy h2 { font-size: clamp(1.5rem, 2vw, 1.9rem); margin: 34px 0 10px; }
@@ -582,6 +627,7 @@ form .button:disabled { opacity: .6; cursor: default; }
 }
 @media (max-width: 47rem) {
   header .wrap { height: 68px; }
+  .kev li { grid-template-columns: 1fr; gap: 2px; padding: 14px 16px; }
   footer { flex-wrap: wrap; row-gap: 6px; padding: 20px 0; }
   footer span { flex: 1 1 calc(100% - 43px); }
   .foot-link { margin-left: 43px; }
