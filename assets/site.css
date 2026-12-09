@@ -474,6 +474,43 @@ select { margin: 0 0 18px 14px; }
   font-weight: 500;
 }
 
+/* ---------- About and Contact pages ---------- */
+.split small { margin-bottom: 10px; }
+.bio p { margin: 0 0 14px; font-size: 1.07rem; max-width: 72ch; }
+.bio p:last-child { margin: 0; }
+.reach .wrap {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+  align-items: start;
+}
+.panel {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: clamp(20px, 2vw, 32px);
+  min-width: 0;
+}
+.panel h2 { margin: 10px 0 8px; }
+.embed { margin-top: 20px; }
+.embed iframe {
+  display: block;
+  width: 100%;
+  min-height: 640px;
+  border: 0;
+  border-radius: 8px;
+  background: white;
+}
+.placeholder {
+  background: var(--soft);
+  border: 1px dashed var(--line);
+  border-radius: 8px;
+  padding: 26px;
+  margin: 0;
+}
+.mail { color: var(--accent); font-weight: 600; }
+.mail:hover { text-decoration: underline; }
+.strip a:hover { color: var(--accent); }
+
 /* ---------- Responsive ---------- */
 @media (max-width: 70rem) {
   .metrics > div { padding-left: 1.5%; gap: 6px; }
@@ -506,6 +543,9 @@ select { margin: 0 0 18px 14px; }
   .split .wrap { display: block; }
   .split ul { columns: 1; margin-top: 16px; }
   .rules { grid-template-columns: 1fr; margin-top: 28px; }
+  .reach .wrap { grid-template-columns: 1fr; }
+  .split small { margin-bottom: 6px; }
+  .bio { margin-top: 16px; }
   .intro { display: block; }
   .intro p { margin-top: 12px; }
   .brand { font-size: 1.16rem; }
