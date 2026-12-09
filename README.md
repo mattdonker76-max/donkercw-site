@@ -22,6 +22,24 @@ folder is what GitHub Pages serves.
 
 Every click on a booking button or link then sends a `schedule_click` event.
 
+## Contact form
+
+The "Send a message" form on `contact.html` posts to a Google Apps Script web app
+in the info@donkercw.com Google account. That script emails each message to
+info@donkercw.com.
+
+To change the script link:
+
+1. Open `contact.html`.
+2. Find `<form id="message-form" action="...">`.
+3. Replace the address inside `action="..."` with the new web app URL. It ends in `/exec`.
+
+## Phone number
+
+The number appears in the footer of every page, in the intro on `contact.html`,
+and in the business data near the top of `index.html` (`"telephone"`).
+To change it, search every `.html` file for `7198221684` and for `822-1684`.
+
 ## Add a service
 
 A service is two things: a card on the home page, and its own page.
@@ -41,7 +59,6 @@ A service is two things: a card on the home page, and its own page.
 
 1. Open `index.html` and find `<div class="service-grid">`.
 2. Copy one whole `<article class="service">` block, down to its `</article>`.
-   Do not copy the featured one.
 3. Paste it where the card should appear.
 4. Change the title, the line under the title, the text, and the link.
 
