@@ -6,9 +6,13 @@ folder is what GitHub Pages serves.
 | File | Page |
 |---|---|
 | `index.html` | Home |
+| `assessments.html` | Readiness assessments (lists every assessment) |
 | `encryption.html` | Encryption readiness assessments |
 | `grc.html` | GRC artifact support |
 | `tools.html` | Tools |
+| `dscribe.html` | dScribe (linked from Tools) |
+| `resources.html` | Resources: news list and official links (linked from the footer) |
+| `about.html`, `contact.html`, `privacy.html` | About, Contact, Privacy |
 | `assets/site.css`, `assets/site.js` | Styles and script shared by every page |
 | `sitemap.xml`, `robots.txt` | Tell search engines which pages to index |
 | `assets/og-image.jpg` | Picture shown when a page link is shared |
@@ -40,6 +44,17 @@ The number appears in the footer of every page, in the intro on `contact.html`,
 and in the business data near the top of `index.html` (`"telephone"`).
 To change it, search every `.html` file for `7198221684` and for `822-1684`.
 
+## In the news (Resources page)
+
+The news list on `resources.html` is hand-picked. To change it:
+
+1. Open `resources.html` and find `<ol class="news">`.
+2. Each story is one `<li>` line, newest first. Copy a whole line to add a story,
+   or delete a line to remove one.
+3. In the new line, change the date (both the shown date and `datetime="..."`),
+   the link, the sentence and the source. Write the sentence in your own words.
+4. Change the month in "Updated December 2026" just above the list.
+
 ## Add a service
 
 A service is two things: a card on the home page, and its own page.
@@ -62,16 +77,15 @@ A service is two things: a card on the home page, and its own page.
 3. Paste it where the card should appear.
 4. Change the title, the line under the title, the text, and the link.
 
-### 3. Add the menu link
+### 3. Link to it
 
-1. In every `.html` file, find `<nav id="nav"`.
-2. Add one line for the new page, for example:
+The top menu stays short: Assessments, GRC, Tools, About, Contact.
 
-   ```html
-   <a href="new-service.html">New service</a>
-   ```
-
-3. On the new page only, move `aria-current="page"` from the GRC link to the new link.
+- A new assessment does not need its own page. Open `assessments.html`, copy one
+  whole `<article class="service">` block, and change its title, text and link.
+- A new service is reached from its card on the home page.
+- Only add a top-menu link if the service is as important as the ones already there.
+  The menu is the `<nav id="nav"` block, and it must be changed in every `.html` file.
 
 ### 4. Tell search engines
 
