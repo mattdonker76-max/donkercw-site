@@ -11,7 +11,7 @@ folder is what GitHub Pages serves.
 | `grc.html` | GRC artifact support |
 | `tools.html` | Tools |
 | `dscribe.html` | dScribe (linked from Tools) |
-| `resources.html` | Resources: Threat watch and official links (linked from the footer) |
+| `resources.html` | Resources: news list and official links (linked from the footer) |
 | `about.html`, `contact.html`, `privacy.html` | About, Contact, Privacy |
 | `assets/site.css`, `assets/site.js` | Styles and script shared by every page |
 | `sitemap.xml`, `robots.txt` | Tell search engines which pages to index |
@@ -44,14 +44,16 @@ The number appears in the footer of every page, in the intro on `contact.html`,
 and in the business data near the top of `index.html` (`"telephone"`).
 To change it, search every `.html` file for `7198221684` and for `822-1684`.
 
-## Threat watch (Resources page)
+## In the news (Resources page)
 
-The list on `resources.html` fills itself in. `assets/site.js` reads CISA's Known
-Exploited Vulnerabilities data from CISA's public copy on GitHub
-(`github.com/cisagov/kev-data`) and shows the five newest entries. Nothing needs
-updating by hand. If the data cannot be loaded, the page shows a link to CISA instead.
+The news list on `resources.html` is hand-picked. To change it:
 
-The other links on that page are plain HTML in `resources.html`.
+1. Open `resources.html` and find `<ol class="news">`.
+2. Each story is one `<li>` line, newest first. Copy a whole line to add a story,
+   or delete a line to remove one.
+3. In the new line, change the date (both the shown date and `datetime="..."`),
+   the link, the sentence and the source. Write the sentence in your own words.
+4. Change the month in "Updated December 2026" just above the list.
 
 ## Add a service
 

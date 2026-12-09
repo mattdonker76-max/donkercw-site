@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Resources | Donker Cyber Works</title>
-  <meta name="description" content="Official cybersecurity sources for encryption and GRC work, plus a live list of the newest known exploited vulnerabilities.">
+  <meta name="description" content="Recent news on encryption and compliance, and the official sources Donker Cyber Works works from.">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="assets/logo.png">
   <link rel="canonical" href="https://donkercw.com/resources.html">
@@ -12,7 +12,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Donker Cyber Works">
   <meta property="og:title" content="Resources | Donker Cyber Works">
-  <meta property="og:description" content="Official cybersecurity sources for encryption and GRC work, plus a live list of the newest known exploited vulnerabilities.">
+  <meta property="og:description" content="Recent news on encryption and compliance, and the official sources Donker Cyber Works works from.">
   <meta property="og:url" content="https://donkercw.com/resources.html">
   <meta property="og:image" content="https://donkercw.com/assets/og-image.jpg">
   <meta property="og:image:width" content="1200">
@@ -20,7 +20,7 @@
   <meta property="og:image:alt" content="Donker Cyber Works shield logo with the text AI-driven cybersecurity services">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Resources | Donker Cyber Works">
-  <meta name="twitter:description" content="Official cybersecurity sources for encryption and GRC work, plus a live list of the newest known exploited vulnerabilities.">
+  <meta name="twitter:description" content="Recent news on encryption and compliance, and the official sources Donker Cyber Works works from.">
   <meta name="twitter:image" content="https://donkercw.com/assets/og-image.jpg">
   <script type="application/ld+json">
   {
@@ -28,7 +28,7 @@
     "@type": "WebPage",
     "url": "https://donkercw.com/resources.html",
     "name": "Resources | Donker Cyber Works",
-    "description": "Official cybersecurity sources for encryption and GRC work, plus a live list of the newest known exploited vulnerabilities.",
+    "description": "Recent news on encryption and compliance, and the official sources Donker Cyber Works works from.",
     "publisher": {
       "@id": "https://donkercw.com/#organization"
     }
@@ -84,22 +84,27 @@
         <div class="copy">
           <small>Resources</small>
           <h1>Resources</h1>
-          <p>The official sources behind our work, and a live view of the security flaws attackers are using right now.</p>
+          <p>Recent news on encryption and compliance, and the official sources behind our work.</p>
         </div>
       </div>
     </section>
 
-    <section class="section watch" id="threat-watch">
+    <section class="section watch" id="news">
       <div class="wrap">
         <div class="intro">
-          <h2>Threat watch</h2>
-          <p>The five newest entries in CISA’s Known Exploited Vulnerabilities catalog: security flaws that attackers are actively using. This list updates itself.</p>
+          <h2>In the news</h2>
+          <p>Recent stories on encryption and compliance, picked by DCW. Updated December 2026.</p>
         </div>
-        <!-- Filled in by assets/site.js from CISA’s public data. -->
-        <ol id="kev" class="kev" hidden></ol>
-        <p class="note" id="kev-status" aria-live="polite">Loading the latest entries…</p>
-        <noscript><p class="note">The live list needs JavaScript. <a class="mail" href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener">See the full catalog at CISA</a>.</p></noscript>
-        <p class="note">Source: <a class="mail" href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener">CISA Known Exploited Vulnerabilities Catalog</a>.</p>
+        <!-- One <li> per story, newest first. To add one, copy a whole <li> line and change
+             the date, the link, the sentence and the source. See README.md. -->
+        <ol class="news">
+          <li><time datetime="2026-12-03">Dec 3, 2026</time><a href="https://www.hhs.gov/press-room/hhs-ocr-settles-ransomware-investigation-electrostim-medical-services.html" target="_blank" rel="noopener">Electrostim Medical Services pays $100,000 and accepts a two-year corrective plan to settle a federal HIPAA investigation of a ransomware breach.</a><span>HHS Office for Civil Rights</span></li>
+          <li><time datetime="2026-11-09">Nov 9, 2026</time><a href="https://www.malwarebytes.com/blog/news/2026/11/13-3-million-peoples-medical-data-exposed-companies-pay-300000" target="_blank" rel="noopener">New York settles with the companies behind a medical data breach that exposed 13.3 million people. The terms include annual risk assessments.</a><span>Malwarebytes</span></li>
+          <li><time datetime="2026">2026</time><a href="https://www.nyc.gov/assets/nypd/downloads/pdf/analysis_and_planning/Policy%20Proposal%20Pursuant%20to%20Local%20Law%2046_2026%20(1).pdf" target="_blank" rel="noopener">A New York City law now requires the NYPD to adopt a written radio encryption policy, including access for journalists.</a><span>New York City Police Department</span></li>
+          <li><time datetime="2026-07-13">Jul 13, 2026</time><a href="https://business.defense.gov/Engage/News/Article/4542563/forging-the-arsenal-of-freedom-department-of-war-suspends-cmmc-phase-ii-require/" target="_blank" rel="noopener">The Department of War pauses the CMMC requirement for third-party assessments. Self-assessments still apply.</a><span>Department of War</span></li>
+          <li><time datetime="2026-07">Jul 2026</time><a href="https://www.fiercehealthcare.com/health-tech/feds-push-back-hipaa-security-rule-overhaul-july-2027" target="_blank" rel="noopener">Federal regulators push the HIPAA Security Rule overhaul back to at least July 2027. The current rule stays in force.</a><span>Fierce Healthcare</span></li>
+          <li><time datetime="2026-04-27">Apr 27, 2026</time><a href="https://www.sedgwickcounty.org/communications/news-releases/sedgwick-county-to-encrypt-law-enforcement-radio-channels-to-meet-federal-requirements/" target="_blank" rel="noopener">Sedgwick County, Kansas, encrypts its law enforcement radio channels to meet the FBI’s CJIS Security Policy.</a><span>Sedgwick County, Kansas</span></li>
+        </ol>
       </div>
     </section>
 
@@ -135,7 +140,7 @@
       <div class="wrap">
         <h2>Threat information</h2>
         <ul>
-          <li><a class="mail" href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener">CISA Known Exploited Vulnerabilities Catalog</a><span>The full list behind Threat watch.</span></li>
+          <li><a class="mail" href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener">CISA Known Exploited Vulnerabilities Catalog</a><span>Security flaws that attackers are actively using.</span></li>
           <li><a class="mail" href="https://www.cisa.gov/news-events/cybersecurity-advisories" target="_blank" rel="noopener">CISA cybersecurity advisories</a><span>Alerts and advisories as CISA issues them.</span></li>
         </ul>
       </div>
