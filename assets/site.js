@@ -73,6 +73,37 @@ document.addEventListener('keydown', (event) => {
   if (event.key === 'Escape') setMenu(false);
 });
 
+/* ---------- Contact form (Contact page) ----------
+   Sends the message to the Google Apps Script web app named in the form's
+   action attribute. That script emails it to info@donkercw.com. */
+const messageForm = $('#message-form');
+if (messageForm) {
+  const sendButton = messageForm.querySelector('button[type=submit]');
+  const show = (id) => {
+    for (const note of messageForm.querySelectorAll('.form-note')) note.hidden = note.id !== id;
+  };
+
+  messageForm.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const endpoint = messageForm.getAttribute('action');
+    if (!endpoint) { show('form-fail'); return; }
+    sendButton.disabled = true;
+    show('form-sending');
+    try {
+      const response = await fetch(endpoint, { method: 'POST', body: new URLSearchParams(new FormData(messageForm)) });
+      const result = await response.json();
+      if (!result.ok) throw new Error('Message was not accepted');
+      messageForm.reset();
+      show('form-ok');
+      gtag('event', 'generate_lead', { method: 'contact_form' });
+    } catch (error) {
+      show('form-fail');
+    } finally {
+      sendButton.disabled = false;
+    }
+  });
+}
+
 /* ---------- State requirements (Encryption page) ----------
    Add a state by adding an entry keyed by its name: [area, citation, description]. */
 const stateLaws = {

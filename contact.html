@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Contact | Donker Cyber Works</title>
-  <meta name="description" content="Book a 30-minute consultation with Donker Cyber Works.">
+  <meta name="description" content="Book a 30-minute consultation with Donker Cyber Works, send a message, or call (719) 822-1684.">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="assets/logo.png">
   <link rel="canonical" href="https://donkercw.com/contact.html">
@@ -12,7 +12,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Donker Cyber Works">
   <meta property="og:title" content="Contact | Donker Cyber Works">
-  <meta property="og:description" content="Book a 30-minute consultation with Donker Cyber Works.">
+  <meta property="og:description" content="Book a 30-minute consultation with Donker Cyber Works, send a message, or call (719) 822-1684.">
   <meta property="og:url" content="https://donkercw.com/contact.html">
   <meta property="og:image" content="https://donkercw.com/assets/og-image.jpg">
   <meta property="og:image:width" content="1200">
@@ -20,7 +20,7 @@
   <meta property="og:image:alt" content="Donker Cyber Works shield logo with the text AI-driven cybersecurity services">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Contact | Donker Cyber Works">
-  <meta name="twitter:description" content="Book a 30-minute consultation with Donker Cyber Works.">
+  <meta name="twitter:description" content="Book a 30-minute consultation with Donker Cyber Works, send a message, or call (719) 822-1684.">
   <meta name="twitter:image" content="https://donkercw.com/assets/og-image.jpg">
   <script type="application/ld+json">
   {
@@ -28,7 +28,7 @@
     "@type": "WebPage",
     "url": "https://donkercw.com/contact.html",
     "name": "Contact | Donker Cyber Works",
-    "description": "Book a 30-minute consultation with Donker Cyber Works.",
+    "description": "Book a 30-minute consultation with Donker Cyber Works, send a message, or call (719) 822-1684.",
     "publisher": {
       "@id": "https://donkercw.com/#organization"
     }
@@ -84,19 +84,49 @@
       <div class="wrap">
         <div class="copy">
           <small>Contact</small>
-          <h1>Book a consultation</h1>
-          <p>Pick a time for a 30-minute call with Donker Cyber Works. Tell us your organization and the service you need, and you’ll get a calendar invite with a video link.</p>
+          <h1>Let’s talk</h1>
+          <p>Book a 30-minute consultation or send us a message. You can also call <a class="mail" href="tel:+17198221684">(719) 822-1684</a> or email <a class="mail" href="mailto:info@donkercw.com?subject=Contact%20request">info@donkercw.com</a>.</p>
         </div>
       </div>
     </section>
 
-    <section class="section reach" id="meeting">
+    <section class="section reach">
       <div class="wrap">
-        <div class="booking">
-          <!-- Google Calendar appointment schedule: "30-Minutes with DCW" (info@donkercw.com) -->
-          <iframe src="https://calendar.google.com/calendar/appointments/schedules/AcZssZ0Yx3LJYzVIazPwdV4KjXl6G37obHittykQ4u6fCnaonPf-qUuuudse29nfhhe8oA6YEEdsCFEe?gv=true" title="Book a 30-minute consultation with Donker Cyber Works" loading="lazy"></iframe>
+        <div class="panel" id="meeting">
+          <h2>Book a consultation</h2>
+          <p>Pick a time for a 30-minute call with Donker Cyber Works. You’ll get a calendar invite with a video link.</p>
+          <div class="booking">
+            <!-- Google Calendar appointment schedule: "30-Minutes with DCW" (info@donkercw.com) -->
+            <iframe src="https://calendar.google.com/calendar/appointments/schedules/AcZssZ0Yx3LJYzVIazPwdV4KjXl6G37obHittykQ4u6fCnaonPf-qUuuudse29nfhhe8oA6YEEdsCFEe?gv=true" title="Book a 30-minute consultation with Donker Cyber Works" loading="lazy"></iframe>
+          </div>
+          <p class="fallback">Calendar not showing? <a class="mail" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ0Yx3LJYzVIazPwdV4KjXl6G37obHittykQ4u6fCnaonPf-qUuuudse29nfhhe8oA6YEEdsCFEe" target="_blank" rel="noopener">Open scheduling page in a new tab</a>.</p>
         </div>
-        <p class="fallback">Calendar not showing? <a class="mail" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ0Yx3LJYzVIazPwdV4KjXl6G37obHittykQ4u6fCnaonPf-qUuuudse29nfhhe8oA6YEEdsCFEe" target="_blank" rel="noopener">Open scheduling page in a new tab</a> or email <a class="mail" href="mailto:info@donkercw.com?subject=Consultation%20request">info@donkercw.com</a>.</p>
+        <div class="panel" id="message">
+          <h2>Send a message</h2>
+          <p>Prefer to write first? Send us a note and we’ll reply by email.</p>
+          <!-- The action below is the Google Apps Script web app that emails each message
+               to info@donkercw.com. See README.md, "Contact form". -->
+          <form id="message-form" action="" method="post">
+            <label for="f-name">Name</label>
+            <input id="f-name" name="name" type="text" autocomplete="name" maxlength="100" required>
+            <label for="f-email">Email</label>
+            <input id="f-email" name="email" type="email" autocomplete="email" maxlength="200" required>
+            <label for="f-subject">Subject</label>
+            <input id="f-subject" name="subject" type="text" maxlength="150" required>
+            <label for="f-message">Message</label>
+            <textarea id="f-message" name="message" rows="7" maxlength="5000" required></textarea>
+            <div class="hp" aria-hidden="true">
+              <label for="f-website">Leave this field empty</label>
+              <input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off">
+            </div>
+            <button class="button" type="submit">Send message</button>
+            <div aria-live="polite">
+              <p class="form-note" id="form-sending" hidden>Sending…</p>
+              <p class="form-note" id="form-ok" hidden>Thanks. Your message is on its way, and we’ll reply by email.</p>
+              <p class="form-note" id="form-fail" hidden>Sorry, that didn’t send. Please email <a class="mail" href="mailto:info@donkercw.com?subject=Contact%20request">info@donkercw.com</a> or call <a class="mail" href="tel:+17198221684">(719) 822-1684</a>.</p>
+            </div>
+          </form>
+        </div>
       </div>
     </section>
   </main>
@@ -124,6 +154,7 @@
       </g>
     </svg>
     <span>© 2026 Donker Cyber Works LLC · Colorado</span>
+    <a class="foot-link" href="tel:+17198221684">(719) 822-1684</a>
     <a class="foot-link" href="privacy.html">Privacy</a>
   </footer>
 
