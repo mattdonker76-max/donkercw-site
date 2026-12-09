@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://donkercw.com/sitemap.xml
