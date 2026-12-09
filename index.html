@@ -3,440 +3,258 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Donker Cyber Works | AI Engineering Consulting</title>
-  <meta name="description" content="Donker Cyber Works is a Colorado AI engineering consultancy building internal assistants, workflow automations, and cybersecurity applications and open-source intelligence solutions.">
-  <style>
-    @font-face{font-family:'Tektur';src:url(data:font/woff2;base64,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) format('woff2');font-display:swap;}
-    @font-face{font-family:'Outfit';src:url(data:font/woff2;base64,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) format('woff2');font-display:swap;font-weight:400;}
-    @font-face{font-family:'Outfit';src:url(data:font/woff2;base64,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) format('woff2');font-display:swap;font-weight:700;}
-    :root {
-      color-scheme: dark;
-      --bg: #14171c;
-      --panel: #1b2028;
-      --text: #f5f7fa;
-      --muted: #bac5d3;
-      --line: #354253;
-      --accent: #69adff;
-      --button-ink: #081a30;
-      --plate: #14171c;
-      --mark-glow: rgba(0, 90, 200, .12);
-      --logo-blue: #087df4;
-      --radius: 5px;
-    }
-
-    :root[data-theme="light"] {
-      color-scheme: light;
-      --bg: #f5f8fc;
-      --panel: #eaf0f7;
-      --text: #182333;
-      --muted: #46566b;
-      --line: #bdcadb;
-      --accent: #0054b5;
-      --button-ink: #ffffff;
-      --plate: #f5f8fc;
-      --mark-glow: rgba(0, 60, 150, .08);
-      --logo-blue: #0047a5;
-    }
-
-    *, *::before, *::after { box-sizing: border-box; }
-    html { scroll-padding-top: 1.5rem; }
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--text);
-      font: 400 1.0625rem/1.6 Outfit, Arial, sans-serif;
-    }
-
-    h1, h2, h3, p, figure { margin: 0; }
-    h1, h2, h3 { text-wrap: balance; }
-    a { color: inherit; }
-    button { font: inherit; }
-    :focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
-
-    .wrap { width: min(76rem, calc(100% - 5rem)); margin-inline: auto; }
-    .skip {
-      position: absolute;
-      left: 1rem;
-      top: 1rem;
-      z-index: 1;
-      padding: .7rem 1rem;
-      background: var(--bg);
-      transform: translateY(-150%);
-    }
-    .skip:focus { transform: none; }
-
-    .site-header { border-bottom: 1px solid var(--line); }
-    .header-inner {
-      min-height: 5rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1.5rem;
-    }
-    .brand {
-      font-family: Tektur, Outfit, sans-serif;
-      font-size: 1.02rem;
-      font-weight: 600;
-      letter-spacing: .065em;
-      text-decoration: none;
-    }
-    .header-actions, .site-nav { display: flex; align-items: center; gap: clamp(1rem, 2.7vw, 2.3rem); }
-    .site-nav a, .theme-button { color: var(--muted); font-size: .94rem; white-space: nowrap; }
-    .site-nav a { padding-block: .45rem; text-decoration: none; }
-    .site-nav a:hover, .theme-button:hover { color: var(--text); }
-    .theme-button {
-      padding: .38rem .72rem;
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      background: transparent;
-      cursor: pointer;
-    }
-
-    .hero { padding-block: clamp(3.2rem, 8vw, 7.6rem); }
-    .hero-inner {
-      display: grid;
-      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-      gap: clamp(2rem, 5vw, 5.25rem);
-      align-items: center;
-    }
-    h1 {
-      max-width: 12ch;
-      font-size: clamp(3.2rem, 6.7vw, 6.2rem);
-      font-weight: 600;
-      letter-spacing: -.072em;
-      line-height: .98;
-      text-wrap: wrap;
-    }
-    .lead { margin-top: 1.7rem; color: var(--muted); max-width: 32rem; font-size: 1.16rem; }
-    .hero .button { margin-top: 1.9rem; }
-    .button {
-      display: inline-flex;
-      min-height: 3.15rem;
-      align-items: center;
-      justify-content: center;
-      padding: .72rem 1.25rem;
-      border: 1px solid var(--accent);
-      border-radius: var(--radius);
-      background: var(--accent);
-      color: var(--button-ink);
-      font-weight: 600;
-      text-decoration: none;
-    }
-    .button:hover { background: transparent; color: var(--accent); }
-
-    .logo-figure { min-width: 0; margin: 0; }
-    .dcwlogo { display: block; width: 100%; height: auto; }
-    .dcw-eye { transform-box: fill-box; transform-origin: center; }
-    .eye-hint { margin-top: .65rem; text-align: center; color: var(--muted); font-size: .9rem; }
-    .tap-hint, .eye-hint[hidden] { display: none; }
-
-    .section { padding-block: clamp(3rem, 6.3vw, 6rem); border-top: 1px solid var(--line); }
-    h2 { font-size: clamp(2.05rem, 4.15vw, 3.5rem); font-weight: 600; letter-spacing: -.05em; line-height: 1.08; }
-    h3 { font-size: 1.27rem; font-weight: 600; line-height: 1.25; }
-    .section-copy { margin-top: .8rem; color: var(--muted); max-width: 39rem; }
-    .services-list {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      padding: 0;
-      margin: 2rem 0 0;
-      list-style: none;
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      background: var(--panel);
-    }
-    .services-list li { padding: clamp(1.25rem, 2.75vw, 2rem); }
-    .services-list li + li { border-left: 1px solid var(--line); }
-    .services-list p { margin-top: .65rem; color: var(--muted); }
-    .example {
-      display: grid;
-      grid-template-columns: minmax(0, .9fr) minmax(0, 1.35fr);
-      align-items: center;
-      gap: 1.5rem 3.75rem;
-      margin-top: 2.5rem;
-    }
-    .example .example-label { display: block; margin-bottom: .55rem; color: var(--accent); font-size: .94rem; }
-    .example p { margin-top: .55rem; color: var(--muted); }
-    .workflow { display: grid; grid-template-columns: repeat(3, 1fr); list-style: none; padding: 0; margin: 0; }
-    .workflow li { border-top: 1px solid var(--line); padding: .7rem .75rem .2rem 0; }
-    .workflow li::before { content: ""; display: block; width: .42rem; height: .42rem; margin-top: -.95rem; margin-bottom: .55rem; border-radius: 50%; background: var(--accent); }
-
-    .secondary {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: clamp(2rem, 7vw, 7rem);
-    }
-    .secondary h2 { font-size: clamp(1.7rem, 3vw, 2.5rem); }
-    .specialty, .apps { min-width: 0; }
-    .app-list { margin: .85rem 0 0; padding: 0; list-style: none; }
-    .app-list li {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      flex-wrap: wrap;
-      gap: .15rem 1rem;
-      padding-block: .65rem;
-      border-bottom: 1px solid var(--line);
-    }
-    .app-list strong { font-weight: 600; }
-    .app-list span { color: var(--muted); }
-    .app-list .status { color: var(--accent); font-size: .9rem; }
-
-    .contact { background: var(--panel); }
-    .contact-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1.6rem 3rem; }
-    .contact-address { text-align: right; }
-    .contact-address p { margin-top: .4rem; color: var(--muted); font-size: .94rem; }
-    footer { padding-block: 1.35rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .94rem; }
-
-    @media (max-width: 58rem) {
-      .wrap { width: min(76rem, calc(100% - 3.5rem)); }
-      .hero-inner { gap: 2rem; }
-    }
-    @media (max-width: 47rem) {
-      .header-inner { padding-block: .75rem; flex-wrap: wrap; gap: .35rem 1rem; }
-      .header-actions { width: 100%; justify-content: space-between; }
-      .site-nav { flex-wrap: wrap; gap: 0 1.15rem; }
-      .hero-inner, .example, .secondary { grid-template-columns: 1fr; }
-      h1 { max-width: 13ch; }
-      .logo-figure { max-width: 34rem; }
-
-      .services-list { grid-template-columns: 1fr; }
-      .services-list li + li { border-left: 0; border-top: 1px solid var(--line); }
-      .contact-address { text-align: left; }
-    }
-    @media (max-width: 28rem) {
-      .wrap { width: calc(100% - 2rem); }
-      .header-actions { align-items: flex-start; gap: .5rem; }
-      .site-nav { gap: 0 .9rem; }
-      .site-nav a, .theme-button { font-size: .88rem; }
-
-    }
-    @media (hover: none) {
-      .mouse-hint { display: none; }
-      .tap-hint { display: inline; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .eye-hint { display: none; }
-    }
-
-    .eyebrow{color:var(--accent);font-size:.82rem;letter-spacing:.12em;text-transform:uppercase;font-weight:600;margin-bottom:.8rem}.tagline{letter-spacing:.08em}.wide{max-width:65rem}.header-inner{flex-wrap:wrap;padding-block:.8rem}.header-actions{flex-wrap:wrap;gap:1rem}.site-nav{flex-wrap:wrap;gap:.3rem 1.2rem}.flow-tabs{display:flex;flex-wrap:wrap;gap:.55rem;margin:1.8rem 0 1rem}.flow-tab{border:1px solid var(--line);border-radius:var(--radius);background:var(--panel);color:var(--text);padding:.55rem .85rem;cursor:pointer;font-size:.94rem}.flow-tab[aria-pressed=true]{background:var(--accent);color:var(--button-ink);border-color:var(--accent);font-weight:600}.flow-tab:hover{border-color:var(--accent)}.flow-panel{border:1px solid var(--line);background:var(--panel);padding:clamp(1rem,3vw,2rem);border-radius:var(--radius)}.flow-panel>p{color:var(--muted);margin-top:.5rem}.flow-steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1.5rem;list-style:none;padding:0;margin:1.7rem 0}.flow-steps li{position:relative;display:flex;flex-direction:column;gap:.7rem;border:1px solid var(--line);border-radius:var(--radius);padding:1rem;background:var(--bg);min-width:0;overflow-wrap:anywhere;animation:arrive .35s both;animation-delay:calc(var(--i,0)*70ms)}.flow-steps li:not(:last-child)::after{content:'→';position:absolute;left:calc(100% + .2rem);top:42%;color:var(--accent);animation:arrive .45s both;animation-delay:calc(var(--i,0)*70ms + 120ms)}.step-number,.cap-index{color:var(--accent);font-family:Tektur,Outfit,sans-serif;font-size:.95rem}.flow-benefit strong{color:var(--text)}.note{font-size:.88rem;color:var(--muted);margin-top:1rem}.cap-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.85rem;margin-top:2rem}.cap{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:1.25rem;min-width:0}.cap h3{margin:.55rem 0}.cap p{color:var(--muted);font-size:.98rem}.apps-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.app-status{font-size:.82rem;color:var(--accent);border:1px solid var(--line);padding:.15rem .45rem;border-radius:var(--radius)}.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:2rem}.metrics div{border-top:2px solid var(--accent);padding-top:1rem}.metrics strong{display:block;font:600 clamp(2rem,4vw,3.2rem) Tektur,Outfit,sans-serif;color:var(--accent)}.metrics span{color:var(--muted)}@keyframes arrive{from{opacity:.15;transform:translateY(5px)}to{opacity:1;transform:none}}@media(max-width:58rem){.cap-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.flow-steps{gap:1rem}.flow-steps li{padding:.7rem}.flow-steps li:not(:last-child)::after{left:100%;font-size:.8rem}}@media(max-width:47rem){.flow-steps{grid-template-columns:1fr;gap:1.2rem}.flow-steps li{flex-direction:row;align-items:center}.flow-steps li:not(:last-child)::after{content:'↓';left:50%;top:100%}.metrics{grid-template-columns:repeat(2,1fr)}}@media(max-width:28rem){.cap-grid{grid-template-columns:1fr}}@media(prefers-reduced-motion:reduce){.flow-steps li,.flow-steps li::after{animation:none!important}}
-
-  </style>
+  <title>Donker Cyber Works | AI-Driven Cybersecurity Services</title>
+  <meta name="description" content="Donker Cyber Works is a Colorado firm providing encryption readiness assessments for radio, IT and OT, GRC artifact support, and the dForge GRC artifact tool.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/site.css">
 </head>
-<body id="top">
+<body>
   <a class="skip" href="#main">Skip to content</a>
-  <header class="site-header">
-    <div class="wrap header-inner">
-      <a class="brand" href="#top">Donker Cyber Works</a>
-      <div class="header-actions">
-        <nav class="site-nav" aria-label="Main navigation">
-          <a href="#workflows">Workflows</a>
-          <a href="#services">Services</a>
-          <a href="#cybersecurity">Cybersecurity</a>
-          <a href="#osint">OSINT</a>
-          <a href="#tools">Apps</a>
-          <a href="#experience">About</a>
-          <a href="#contact">Contact</a>
-        </nav>
-        <button class="theme-button" type="button" hidden>Light mode</button>
-      </div>
+  <header>
+    <div class="wrap">
+      <a class="brand" href="index.html">
+        <svg aria-hidden="true" width="36" height="40" viewBox="138 223 390 433">
+          <defs>
+            <linearGradient id="mini-blue" x1="0" y1="0" x2=".8" y2="1" gradientUnits="objectBoundingBox">
+              <stop stop-color="#087df4"/><stop offset="1" stop-color="#0047a5"/>
+            </linearGradient>
+            <clipPath id="mini-eye-clip"><path d="M234 420 Q332 336 430 420 Q332 507 234 420Z"/></clipPath>
+          </defs>
+          <path d="M333 250 499 308 V366 C499 477 437 567 330 628 C225 567 162 477 162 366 V308 Z" fill="#062443" stroke="url(#mini-blue)" stroke-width="18"/>
+          <path d="M333 279 476 328 V369 C476 461 427 541 330 600 C233 541 186 461 186 369 V328 Z" fill="none" stroke="#f4efe6" stroke-width="15"/>
+          <g class="mini-eye">
+            <g clip-path="url(#mini-eye-clip)">
+              <g class="mini-iris">
+                <circle cx="332" cy="418" r="36" fill="#087df4"/>
+                <circle class="mini-pupil" cx="332" cy="418" r="16" fill="#031a32"/>
+                <circle cx="349" cy="401" r="11" fill="#f4efe6"/>
+              </g>
+            </g>
+            <path d="M217 418 Q331 302 447 418 Q430 420 411 407 Q332 348 253 407 Q235 420 217 418Z" fill="#f4efe6"/>
+            <path d="M229 430 Q245 430 253 420 Q332 497 412 420 Q420 430 436 430 Q332 527 229 430Z" fill="#f4efe6"/>
+          </g>
+        </svg>
+        <span>Donker <em>Cyber Works</em></span>
+      </a>
+      <button id="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+      <nav id="nav" aria-label="Main navigation">
+        <a href="index.html#services" aria-current="page">Services</a>
+        <a href="encryption.html">Encryption</a>
+        <a href="grc.html">GRC</a>
+        <a href="tools.html">Tools</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <button id="theme" type="button" aria-label="Switch color theme"></button>
     </div>
   </header>
 
   <main id="main">
-    <section class="hero" aria-labelledby="hero-heading">
-      <div class="wrap hero-inner">
+    <section class="hero home">
+      <div class="wrap">
+        <div class="copy">
+          <small>Intelligence. Engineering. Security.</small>
+          <h1>AI-driven <br>cybersecurity services</h1>
+          <p>Donker Cyber Works helps public-safety agencies and regulated organizations secure their communications and systems, automate compliance work, and put AI to work safely.</p>
+          <div class="button-row">
+            <a class="button ghost" href="contact.html">Discuss a project</a>
+          </div>
+        </div>
         <figure class="logo-figure">
-            <svg xmlns="http://www.w3.org/2000/svg" class="dcwlogo" viewBox="130 220 1400 440" role="img" aria-label="Donker Cyber Works">
-              <defs>
-                <linearGradient id="shield-blue" x1="0" y1="0" x2=".8" y2="1" gradientUnits="objectBoundingBox">
-                  <stop stop-color="#087df4"/><stop offset="1" stop-color="#0047a5"/>
-                </linearGradient>
-                <clipPath id="dcw-eye-clip"><path d="M234 420 Q332 336 430 420 Q332 507 234 420Z"/></clipPath>
-              </defs>
-              <path d="M333 250 499 308 V366 C499 477 437 567 330 628 C225 567 162 477 162 366 V308 Z" fill="#062443" stroke="url(#shield-blue)" stroke-width="18"/>
-              <path d="M333 279 476 328 V369 C476 461 427 541 330 600 C233 541 186 461 186 369 V328 Z" fill="none" stroke="#f4efe6" stroke-width="15"/>
-              <g class="dcw-eye">
-                <g clip-path="url(#dcw-eye-clip)">
-                  <g class="dcw-iris">
-                    <circle cx="332" cy="418" r="36" fill="#087df4"/>
-                    <circle class="dcw-pupil" cx="332" cy="418" r="16" fill="#031a32"/>
-                    <circle cx="349" cy="401" r="11" fill="#f4efe6"/>
-                  </g>
-                </g>
-                <path d="M217 418 Q331 302 447 418 Q430 420 411 407 Q332 348 253 407 Q235 420 217 418Z" fill="#f4efe6"/>
-                <path d="M229 430 Q245 430 253 420 Q332 497 412 420 Q420 430 436 430 Q332 527 229 430Z" fill="#f4efe6"/>
-              </g>
-              <g fill="var(--text)">
+          <div class="crest">
+            <div class="name-block">
+              <svg class="dcw-mark" viewBox="542 300 969 201" role="img" aria-label="DCW" fill="currentColor">
                 <path d="M542 300 H749 Q824 300 824 374 V427 Q824 501 749 501 H542 V382 H602 V451 H730 Q764 451 764 423 V378 Q764 349 730 349 H542Z"/>
                 <path d="M1068 300 1094 349 H936 Q899 349 899 380 V420 Q899 451 936 451 H1127 L1100 501 H914 Q839 501 839 427 V374 Q839 300 914 300Z"/>
                 <path d="M1090 300 H1156 L1218 426 1277 300 H1323 L1380 426 1446 300 H1511 L1407 501 H1352 L1300 393 1246 501 H1193Z"/>
-                <text x="511" y="567" font-family="Outfit, Arial, sans-serif" font-size="51" font-weight="600" textLength="951" lengthAdjust="spacing">DONKER CYBER WORKS</text>
-              </g>
-              <g fill="var(--logo-blue)">
-                <path d="M512 602 H898 L889 612 H512Z M1078 602 H1462 V612 H1069Z"/>
-                <path d="M945 590 H969 L941 624 H917Z M985 590 H1009 L981 624 H957Z M1025 590 H1049 L1021 624 H997Z"/>
-              </g>
-            </svg>
-          <figcaption class="eye-hint" aria-hidden="true" hidden>
-            <span class="mouse-hint">Move your cursor. Click to make the eye blink.</span>
-            <span class="tap-hint">Tap to make the eye blink.</span>
-          </figcaption>
+              </svg>
+              <b>Donker Cyber Works</b>
+              <span>AI Engineering Company</span>
+            </div>
+            <div class="crop">
+              <svg xmlns="http://www.w3.org/2000/svg" class="dcwlogo" viewBox="130 220 1400 440" role="img" aria-label="Donker Cyber Works">
+                <defs>
+                  <linearGradient id="shield-blue" x1="0" y1="0" x2=".8" y2="1" gradientUnits="objectBoundingBox">
+                    <stop stop-color="#087df4"/><stop offset="1" stop-color="#0047a5"/>
+                  </linearGradient>
+                  <clipPath id="dcw-eye-clip"><path d="M234 420 Q332 336 430 420 Q332 507 234 420Z"/></clipPath>
+                </defs>
+                <path d="M333 250 499 308 V366 C499 477 437 567 330 628 C225 567 162 477 162 366 V308 Z" fill="#062443" stroke="url(#shield-blue)" stroke-width="18"/>
+                <path d="M333 279 476 328 V369 C476 461 427 541 330 600 C233 541 186 461 186 369 V328 Z" fill="none" stroke="#f4efe6" stroke-width="15"/>
+                <g class="dcw-eye">
+                  <g clip-path="url(#dcw-eye-clip)">
+                    <g class="dcw-iris">
+                      <circle cx="332" cy="418" r="36" fill="#087df4"/>
+                      <circle class="dcw-pupil" cx="332" cy="418" r="16" fill="#031a32"/>
+                      <circle cx="349" cy="401" r="11" fill="#f4efe6"/>
+                    </g>
+                  </g>
+                  <path d="M217 418 Q331 302 447 418 Q430 420 411 407 Q332 348 253 407 Q235 420 217 418Z" fill="#f4efe6"/>
+                  <path d="M229 430 Q245 430 253 420 Q332 497 412 420 Q420 430 436 430 Q332 527 229 430Z" fill="#f4efe6"/>
+                </g>
+                <g fill="var(--text)">
+                  <path d="M542 300 H749 Q824 300 824 374 V427 Q824 501 749 501 H542 V382 H602 V451 H730 Q764 451 764 423 V378 Q764 349 730 349 H542Z"/>
+                  <path d="M1068 300 1094 349 H936 Q899 349 899 380 V420 Q899 451 936 451 H1127 L1100 501 H914 Q839 501 839 427 V374 Q839 300 914 300Z"/>
+                  <path d="M1090 300 H1156 L1218 426 1277 300 H1323 L1380 426 1446 300 H1511 L1407 501 H1352 L1300 393 1246 501 H1193Z"/>
+                  <text x="511" y="567" font-family="Outfit, Arial, sans-serif" font-size="51" font-weight="600" textLength="951" lengthAdjust="spacing">DONKER CYBER WORKS</text>
+                </g>
+                <g fill="var(--logo-blue)">
+                  <path d="M512 602 H898 L889 612 H512Z M1078 602 H1462 V612 H1069Z"/>
+                  <path d="M945 590 H969 L941 624 H917Z M985 590 H1009 L981 624 H957Z M1025 590 H1049 L1021 624 H997Z"/>
+                </g>
+              </svg>
+            </div>
+          </div>
         </figure>
-        <div>
-          <p class="eyebrow tagline">Intelligence. Engineering. Security.</p>
-          <h1 id="hero-heading">AI engineering for real business workflows</h1>
-          <p class="lead">Donker Cyber Works builds internal AI assistants and automates process-heavy workflows. We connect them to the systems you already use and test them against real work before rollout.</p>
-          <a class="button" href="#contact">Discuss a project</a>
-        </div>
       </div>
     </section>
 
-<section class="section" id="workflows" aria-labelledby="workflow-heading"><div class="wrap"><p class="eyebrow">Interactive workflow showcase</p><h2 id="workflow-heading">Explore AI-powered business workflows</h2><p class="section-copy">Choose a business area to see how intelligent automation can connect people, data and existing systems.</p><div class="flow-tabs" role="group" aria-label="Choose a business area"><button type="button" class="flow-tab" aria-pressed="true" data-flow="0">Business Operations</button><button type="button" class="flow-tab" aria-pressed="false" data-flow="1">Cybersecurity &amp; GRC</button><button type="button" class="flow-tab" aria-pressed="false" data-flow="2">Information Technology</button><button type="button" class="flow-tab" aria-pressed="false" data-flow="3">Customer Service</button><button type="button" class="flow-tab" aria-pressed="false" data-flow="4">Human Resources</button><button type="button" class="flow-tab" aria-pressed="false" data-flow="5">Finance &amp; Accounting</button><button type="button" class="flow-tab" aria-pressed="false" data-flow="6">Procurement &amp; Supply Chain</button><button type="button" class="flow-tab" aria-pressed="false" data-flow="7">Healthcare Administration</button></div><div class="flow-panel" aria-live="polite"><h3 id="flow-name">Business Operations</h3><p id="flow-desc">Route business requests across teams and systems while reducing manual handoffs.</p><ol class="flow-steps" id="flow-steps"><li><span class="step-number">01</span><span>Receive request</span></li><li><span class="step-number">02</span><span>Analyze requirements</span></li><li><span class="step-number">03</span><span>Execute workflow</span></li><li><span class="step-number">04</span><span>Validate results</span></li><li><span class="step-number">05</span><span>Update systems</span></li></ol><p class="flow-benefit"><strong>Potential business value:</strong> <span id="flow-benefit">Fewer handoffs and more consistent processing.</span></p></div><p class="note">Illustrative workflows, not live integrations. Deployment and approval controls depend on your requirements.</p></div></section>
-    <section class="section" id="services" aria-labelledby="services-heading">
+    <section class="section services" id="services">
       <div class="wrap">
-        <h2 id="services-heading">AI engineering services</h2>
-        <p class="section-copy">Start with one workflow. We can help you scope the work, build the application, and prepare it for the people who will use it.</p>
-        <ul class="services-list">
-          <li>
-            <h3>Workflow assessment</h3>
-            <p>Map the current process, identify where AI can help, and define how you’ll measure success before the build.</p>
-          </li>
-          <li>
-            <h3>Build and integrate</h3>
-            <p>Build internal AI assistants, knowledge retrieval tools and process automation that connect to your data and existing systems.</p>
-          </li>
-          <li>
-            <h3>Evaluate and deploy</h3>
-            <p>Test with representative cases, define when a person reviews the output, and document how your team will operate it.</p>
-          </li>
-        </ul>
-
+        <div class="intro">
+          <h2>Services</h2>
+          <p>Focused work built on decades of government cybersecurity and engineering experience.</p>
+        </div>
+        <div class="service-grid">
+          <!-- One <article class="service"> per service. To add a service, copy one whole
+               article (not the featured one), then change the title, the line under it,
+               the text and the link. See README.md. -->
+          <article class="service featured">
+            <div class="cap">
+              <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="12" rx="2"/><path d="M7 10V7a5 5 0 0110 0v3M12 15v2"/></svg>
+              <small>Featured service</small>
+            </div>
+            <h3>Encryption readiness assessments</h3>
+            <strong>Radio · IT · OT</strong>
+            <p>We assess encryption across your radio systems, IT networks and operational technology, check it against the federal and state requirements that apply to you, and deliver a prioritized, budget-ready roadmap.</p>
+            <a class="more" href="encryption.html">How the assessment works →</a>
+          </article>
+          <article class="service">
+            <div class="cap">
+              <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2h6v4H9zM9 4H5v18h14V4h-4M8.5 14l2.5 2.5 4.5-5"/></svg>
+            </div>
+            <h3>GRC artifact support</h3>
+            <strong>RMF&nbsp;· FedRAMP&nbsp;· GovRAMP&nbsp;· CMMC&nbsp;· HIPAA&nbsp;· PCI&nbsp;DSS</strong>
+            <p>Every framework asks for the same proof: that the system inside your boundary meets the requirements its data calls for. We write the artifacts you are missing, review the ones you have, and cross-check them against each other, so the package goes in right the first time.</p>
+            <a class="more" href="grc.html">How artifact support works →</a>
+          </article>
+          <article class="service">
+            <div class="cap">
+              <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M5 2h10l4 4v16H5zM14 2v5h5M8 11h8m-8 4h8m-8 4h4"/></svg>
+              <small>In development</small>
+            </div>
+            <h3>dForge</h3>
+            <p>dForge creates and validates GRC artifacts from start to finish, from system categorization and control statements to POA&amp;Ms and authorization packages. Run it fully local for sensitive environments, hybrid, or in the cloud.</p>
+            <a class="more" href="tools.html">See our tools →</a>
+          </article>
+        </div>
       </div>
     </section>
 
-<section class="section" id="cybersecurity" aria-labelledby="cybersecurity-heading"><div class="wrap"><h2 id="cybersecurity-heading">Cybersecurity applications &amp; automation</h2><p class="section-copy wide">We engineer specialized cybersecurity applications that transform complex security processes into efficient, repeatable and measurable workflows.</p><p class="section-copy wide">Drawing on decades of cybersecurity engineering experience supporting the U.S. Department of War (Department of Defense), our solutions address real-world challenges in governance, risk and compliance, vulnerability management, configuration management, security assessments and system authorization, including RMF and eMASS workflows.</p><p class="section-copy wide">Our focus is reducing manual workloads, improving accuracy and providing cybersecurity professionals with actionable information to make informed risk decisions.</p><div class="cap-grid"><article class="cap"><span class="cap-index">01</span><h3>RMF &amp; System Authorization</h3><p>Control assessments, authorization artifacts and continuous monitoring.</p></article><article class="cap"><span class="cap-index">02</span><h3>Vulnerability Management</h3><p>Vulnerability analysis, risk prioritization and remediation tracking.</p></article><article class="cap"><span class="cap-index">03</span><h3>Configuration Compliance</h3><p>STIG, SCAP and security baseline assessment automation.</p></article><article class="cap"><span class="cap-index">04</span><h3>GRC Automation</h3><p>Compliance evidence, risk registers and control documentation.</p></article><article class="cap"><span class="cap-index">05</span><h3>Asset Discovery &amp; Inventory</h3><p>Hardware, software, network and service inventories.</p></article><article class="cap"><span class="cap-index">06</span><h3>Cybersecurity Analytics</h3><p>Executive dashboards, technical metrics and risk reporting.</p></article><article class="cap"><span class="cap-index">07</span><h3>Security Impact Analysis</h3><p>Evaluate the security implications of system changes.</p></article><article class="cap"><span class="cap-index">08</span><h3>Remediation Management</h3><p>POA&amp;M generation, prioritization and closure tracking.</p></article></div></div></section>
-<section class="section" id="osint" aria-labelledby="osint-heading"><div class="wrap"><h2 id="osint-heading">AI-assisted open-source intelligence (OSINT)</h2><p class="section-copy wide">Transform publicly available information into actionable intelligence.</p><p class="section-copy wide">Donker Cyber Works develops AI-assisted intelligence solutions designed to collect, correlate, analyze and visualize information from diverse open sources. Our approach combines intelligent automation, advanced data processing and human analytical oversight to identify emerging trends, potential threats and relationships that might otherwise go unnoticed.</p><p class="section-copy wide">We emphasize source attribution, information validation, lawful collection and repeatable analytical processes.</p><div class="cap-grid"><article class="cap"><span class="cap-index">01</span><h3>Open-Source Data Collection</h3><p>Automated collection from authorized public information sources.</p></article><article class="cap"><span class="cap-index">02</span><h3>Cyber Threat Intelligence</h3><p>Emerging threats, vulnerabilities and indicators of compromise.</p></article><article class="cap"><span class="cap-index">03</span><h3>Entity &amp; Relationship Analysis</h3><p>Identify connections between organizations, events and infrastructure.</p></article><article class="cap"><span class="cap-index">04</span><h3>Public Information Monitoring</h3><p>Monitor relevant public information and emerging developments.</p></article><article class="cap"><span class="cap-index">05</span><h3>Trend &amp; Pattern Analysis</h3><p>Identify significant changes, patterns and emerging risks.</p></article><article class="cap"><span class="cap-index">06</span><h3>Geospatial Intelligence</h3><p>Correlate publicly available geographic information.</p></article><article class="cap"><span class="cap-index">07</span><h3>Digital Footprint Analysis</h3><p>Evaluate an organization’s publicly exposed digital presence.</p></article><article class="cap"><span class="cap-index">08</span><h3>Intelligence Reporting</h3><p>Generate structured, source-attributed intelligence products.</p></article></div></div></section>
-<section class="section" id="tools"><div class="wrap"><h2>DCW application portfolio</h2><p class="section-copy">Purpose-built tools for practical engineering and intelligence workflows.</p><div class="cap-grid apps-grid"><article class="cap"><span class="app-status">In development</span><h3>dForge</h3><p>Compliance evidence and authorization artifacts.</p></article><article class="cap"><span class="app-status">Coming soon</span><h3>dScout</h3><p>Network asset discovery and inventory.</p></article><article class="cap"><span class="app-status">Coming soon</span><h3>dScribe</h3><p>Local radio transcription.</p></article></div><p class="note">Product availability and release dates are subject to change. Contact us to discuss requirements or early interest.</p></div></section>
-<section class="section" id="experience"><div class="wrap"><p class="eyebrow">Experience that matters</p><h2>Built on real-world engineering experience</h2><p class="section-copy wide">The professional experience behind DCW spans enterprise IT, cybersecurity engineering and mission-critical government systems.</p><div class="metrics"><div><strong>27+</strong><span>Years of IT experience</span></div><div><strong>22+</strong><span>Years of cybersecurity experience</span></div><div><strong>CISSP</strong><span>Certified professional expertise</span></div><div><strong>DoW</strong><span>Mission-critical systems experience</span></div></div><p class="note">Credentials and experience reflect the expertise behind DCW, not the age or contract history of the company.</p></div></section>
-<section class="section" id="industries" aria-labelledby="industries-heading"><div class="wrap"><h2 id="industries-heading">Industries we serve</h2><p class="section-copy wide">We design solutions for organizations with complex, repeatable processes. These are example sectors where our engineering approach can be applied.</p><div class="cap-grid"><article class="cap"><span class="cap-index">01</span><h3>Government &amp; Defense</h3><p>Mission support and governance workflows.</p></article><article class="cap"><span class="cap-index">02</span><h3>Technology &amp; IT</h3><p>Service delivery and engineering operations.</p></article><article class="cap"><span class="cap-index">03</span><h3>Professional Services</h3><p>Knowledge access and process automation.</p></article><article class="cap"><span class="cap-index">04</span><h3>Financial Services</h3><p>Reconciliation and approval workflows.</p></article><article class="cap"><span class="cap-index">05</span><h3>Healthcare Administration</h3><p>Privacy-conscious administrative processes.</p></article><article class="cap"><span class="cap-index">06</span><h3>Manufacturing &amp; Logistics</h3><p>Operational coordination and supply chain workflows.</p></article></div></div></section>
-<section class="section" id="privacy" aria-labelledby="privacy-heading"><div class="wrap"><h2 id="privacy-heading">Security &amp; privacy by design</h2><p class="section-copy wide">Security and privacy requirements are part of the engineering process, not an afterthought. We tailor controls and deployment options to each engagement.</p><div class="cap-grid"><article class="cap"><span class="cap-index">01</span><h3>Data Ownership</h3><p>Define data handling, retention and access requirements.</p></article><article class="cap"><span class="cap-index">02</span><h3>Human Oversight</h3><p>Build review gates and escalation paths into consequential workflows.</p></article><article class="cap"><span class="cap-index">03</span><h3>Secure Integration</h3><p>Use scoped access, logging and appropriate safeguards.</p></article><article class="cap"><span class="cap-index">04</span><h3>Deployment Options</h3><p>Evaluate cloud, private or on-premises architectures against requirements.</p></article></div></div></section>
-<section class="section" id="approach" aria-labelledby="approach-heading"><div class="wrap"><h2 id="approach-heading">Our engineering approach</h2><p class="section-copy wide">From discovery to deployment, we focus on measurable outcomes and repeatable engineering practices.</p><div class="cap-grid"><article class="cap"><span class="cap-index">01</span><h3>Discover</h3><p>Map workflows, constraints and success criteria.</p></article><article class="cap"><span class="cap-index">02</span><h3>Design</h3><p>Define architecture, data boundaries and review controls.</p></article><article class="cap"><span class="cap-index">03</span><h3>Develop</h3><p>Build and integrate the solution incrementally.</p></article><article class="cap"><span class="cap-index">04</span><h3>Validate</h3><p>Test representative cases, errors and exceptions.</p></article><article class="cap"><span class="cap-index">05</span><h3>Deploy</h3><p>Prepare documentation, training and operational handoff.</p></article></div></div></section>
-    <section class="section contact" id="contact" aria-labelledby="contact-heading">
-      <div class="wrap contact-inner">
-        <div>
-          <h2 id="contact-heading">Tell us what you’d like to build.</h2>
-          <p class="section-copy">Describe the workflow, the tools you use today, and what a better outcome would look like.</p>
+    <section id="experience">
+      <div class="wrap">
+        <div class="metrics">
+          <small>Experience</small>
+          <div>
+            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l9 4v5q-1 7-9 11Q4 18 3 11V6zM8 12l3 3 5-6"/></svg>
+            <b>28+</b>
+            <span>Years of IT experience</span>
+          </div>
+          <div>
+            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="12" rx="2"/><path d="M7 10V7a5 5 0 0110 0v3M12 15v2"/></svg>
+            <b>22+</b>
+            <span>Years of cybersecurity experience</span>
+          </div>
+          <div>
+            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="7"/><path d="M8 15l-2 7 6-3 6 3-2-7M9 9l2 2 4-4"/></svg>
+            <b>CISSP</b>
+            <span>and GICSP certified</span>
+          </div>
+          <div>
+            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-6 10 6zM5 12v6m5-6v6m4-6v6m5-6v6M2 21h20"/></svg>
+            <b>DoW</b>
+            <span>Mission-critical systems experience</span>
+          </div>
         </div>
-        <div class="contact-address">
-          <a class="button" href="mailto:info@donkercw.com?subject=AI%20engineering%20project">Email Donker Cyber Works</a>
-          <p>info@donkercw.com</p>
+        <p class="note">Credentials and experience reflect the expertise behind DCW, not the age or contract history of the company.</p>
+      </div>
+    </section>
+
+    <section class="section approach" id="approach">
+      <div class="wrap">
+        <div class="intro">
+          <h2>How we work</h2>
+          <p>Every engagement follows the same path. Your data stays yours, people review consequential decisions, and deployment can be cloud, private or on-premises.</p>
+        </div>
+        <div class="steps">
+          <article>
+            <small>01</small>
+            <h3>Discover</h3>
+            <p>Map the system, constraints and success criteria.</p>
+          </article>
+          <article>
+            <small>02</small>
+            <h3>Design</h3>
+            <p>Define architecture, data boundaries and review controls.</p>
+          </article>
+          <article>
+            <small>03</small>
+            <h3>Develop</h3>
+            <p>Build and integrate incrementally.</p>
+          </article>
+          <article>
+            <small>04</small>
+            <h3>Validate</h3>
+            <p>Test representative cases and exceptions.</p>
+          </article>
+          <article>
+            <small>05</small>
+            <h3>Deploy</h3>
+            <p>Document, train and hand off.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section contact" id="contact">
+      <div class="wrap">
+        <div>
+          <h2>Let’s talk about your requirements.</h2>
+          <p>Tell us about your agency or organization, the systems involved, and what you need to get done.</p>
+        </div>
+        <div>
+          <a class="button" href="contact.html">Book a meeting</a>
+          <p>or email <a class="mail" href="mailto:info@donkercw.com?subject=Project%20inquiry">info@donkercw.com</a></p>
         </div>
       </div>
     </section>
   </main>
 
-  <footer>
-    <div class="wrap">© 2026 Donker Cyber Works LLC · Colorado</div>
+  <footer class="wrap">
+    <svg aria-hidden="true" width="36" height="40" viewBox="138 223 390 433">
+      <defs>
+        <linearGradient id="foot-blue" x1="0" y1="0" x2=".8" y2="1" gradientUnits="objectBoundingBox">
+          <stop stop-color="#087df4"/><stop offset="1" stop-color="#0047a5"/>
+        </linearGradient>
+        <clipPath id="foot-eye-clip"><path d="M234 420 Q332 336 430 420 Q332 507 234 420Z"/></clipPath>
+      </defs>
+      <path d="M333 250 499 308 V366 C499 477 437 567 330 628 C225 567 162 477 162 366 V308 Z" fill="#062443" stroke="url(#foot-blue)" stroke-width="18"/>
+      <path d="M333 279 476 328 V369 C476 461 427 541 330 600 C233 541 186 461 186 369 V328 Z" fill="none" stroke="#f4efe6" stroke-width="15"/>
+      <g class="foot-eye">
+        <g clip-path="url(#foot-eye-clip)">
+          <g class="foot-iris">
+            <circle cx="332" cy="418" r="36" fill="#087df4"/>
+            <circle class="foot-pupil" cx="332" cy="418" r="16" fill="#031a32"/>
+            <circle cx="349" cy="401" r="11" fill="#f4efe6"/>
+          </g>
+        </g>
+        <path d="M217 418 Q331 302 447 418 Q430 420 411 407 Q332 348 253 407 Q235 420 217 418Z" fill="#f4efe6"/>
+        <path d="M229 430 Q245 430 253 420 Q332 497 412 420 Q420 430 436 430 Q332 527 229 430Z" fill="#f4efe6"/>
+      </g>
+    </svg>
+    <span>© 2026 Donker Cyber Works LLC · Colorado</span>
   </footer>
 
-  <script>
-    const themeButton = document.querySelector('.theme-button');
-    const page = document.documentElement;
-
-    function setTheme(theme) {
-      page.dataset.theme = theme;
-      themeButton.textContent = theme === 'light' ? 'Dark mode' : 'Light mode';
-    }
-
-    try {
-      setTheme(localStorage.getItem('dcw-theme') === 'light' ? 'light' : 'dark');
-    } catch {
-      setTheme('dark');
-    }
-
-    themeButton.hidden = false;
-    themeButton.addEventListener('click', () => {
-      setTheme(page.dataset.theme === 'light' ? 'dark' : 'light');
-      try {
-        localStorage.setItem('dcw-theme', page.dataset.theme);
-      } catch {
-        // The active theme still works when storage is unavailable.
-      }
-    });
-
-    const logo = document.querySelector('.dcwlogo');
-    const eye = logo.querySelector('.dcw-eye');
-    const pupil = eye.querySelector('.dcw-pupil');
-    const iris = eye.querySelector('.dcw-iris');
-    const eyeCenterX = pupil.cx.baseVal.value;
-    const eyeCenterY = pupil.cy.baseVal.value;
-    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const maxTravel = 15;
-    let latestPointer;
-    let pendingFrame = null;
-    let blink;
-
-    function updatePupil() {
-      pendingFrame = null;
-      const matrix = logo.getScreenCTM();
-      if (!matrix || !latestPointer || motion.matches) return;
-
-      const target = new DOMPoint(latestPointer.clientX, latestPointer.clientY).matrixTransform(matrix.inverse());
-      const dx = (target.x - eyeCenterX) / 7;
-      const dy = (target.y - eyeCenterY) / 7;
-      const scale = Math.min(1, maxTravel / (Math.hypot(dx, dy) || 1));
-      iris.setAttribute('transform', `translate(${dx * scale} ${dy * scale})`);
-    }
-
-    function centerPupil() {
-      latestPointer = null;
-      if (pendingFrame !== null) cancelAnimationFrame(pendingFrame);
-      pendingFrame = null;
-      iris.removeAttribute('transform');
-    }
-
-    document.addEventListener('pointermove', (event) => {
-      if (motion.matches || event.pointerType === 'touch') return;
-      latestPointer = event;
-      if (pendingFrame === null) pendingFrame = requestAnimationFrame(updatePupil);
-    }, { passive: true });
-
-    document.documentElement.addEventListener('pointerleave', centerPupil);
-    window.addEventListener('blur', centerPupil);
-    motion.addEventListener('change', () => {
-      centerPupil();
-      blink?.cancel();
-    });
-
-    document.querySelector('.eye-hint').hidden = false;
-    document.addEventListener('click', () => {
-      if (motion.matches) return;
-      blink?.cancel();
-      blink = eye.animate([
-        { transform: 'scaleY(1)', offset: 0, easing: 'ease-in-out' },
-        { transform: 'scaleY(.06)', offset: .4 },
-        { transform: 'scaleY(.06)', offset: .6, easing: 'ease-in-out' },
-        { transform: 'scaleY(1)', offset: 1 }
-      ], { duration: 280 });
-    });
-
-    const workflowExamples = [{"name": "Business Operations", "desc": "Route business requests across teams and systems while reducing manual handoffs.", "steps": ["Receive request", "Analyze requirements", "Execute workflow", "Validate results", "Update systems"], "benefit": "Fewer handoffs and more consistent processing."}, {"name": "Cybersecurity & GRC", "desc": "Turn security evidence into actionable compliance and risk information.", "steps": ["Collect evidence", "Assess controls", "Identify gaps", "Review remediation", "Track compliance"], "benefit": "Faster evidence review and clearer risk visibility."}, {"name": "Information Technology", "desc": "Support service desk teams with knowledge retrieval and controlled automation.", "steps": ["Receive ticket", "Diagnose issue", "Recommend solution", "Validate resolution", "Update records"], "benefit": "Less repetitive troubleshooting and better documentation."}, {"name": "Customer Service", "desc": "Help teams respond consistently using approved knowledge sources.", "steps": ["Receive inquiry", "Classify request", "Retrieve knowledge", "Draft response", "Resolve or escalate"], "benefit": "Faster responses with human oversight for exceptions."}, {"name": "Human Resources", "desc": "Coordinate onboarding tasks and track completion without unnecessary data exposure.", "steps": ["Collect information", "Identify requirements", "Assign tasks", "Verify completion", "Update records"], "benefit": "More consistent onboarding and fewer missed tasks."}, {"name": "Finance & Accounting", "desc": "Extract and reconcile financial information with approval controls.", "steps": ["Receive invoice", "Extract data", "Reconcile records", "Route approval", "Record transaction"], "benefit": "Reduced data entry and stronger review trails."}, {"name": "Procurement & Supply Chain", "desc": "Compare supplier information and coordinate purchasing decisions.", "steps": ["Identify need", "Collect proposals", "Compare suppliers", "Route approval", "Track fulfillment"], "benefit": "Clearer supplier comparisons and approval visibility."}, {"name": "Healthcare Administration", "desc": "Support administrative routing with privacy safeguards and authorized access.", "steps": ["Receive request", "Validate information", "Route workflow", "Review exceptions", "Update records"], "benefit": "More consistent administrative processing; no clinical decisions."}];
-    const workflowButtons = document.querySelectorAll('.flow-tab');
-    function selectWorkflow(index) {
-      const data = workflowExamples[index];
-      workflowButtons.forEach((button,i)=>button.setAttribute('aria-pressed',String(i===index)));
-      document.getElementById('flow-name').textContent=data.name;
-      document.getElementById('flow-desc').textContent=data.desc;
-      document.getElementById('flow-benefit').textContent=data.benefit;
-      const list=document.getElementById('flow-steps');
-      list.replaceChildren(...data.steps.map((step,i)=>{
-        const li=document.createElement('li');li.style.setProperty('--i',i);
-        const number=document.createElement('span');number.className='step-number';number.textContent=String(i+1).padStart(2,'0');
-        const label=document.createElement('span');label.textContent=step;li.append(number,label);return li;
-      }));
-    }
-    workflowButtons.forEach(button=>button.addEventListener('click',()=>selectWorkflow(Number(button.dataset.flow))));
-
-  </script>
+  <script src="assets/site.js"></script>
 </body>
 </html>

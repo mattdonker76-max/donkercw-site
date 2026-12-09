@@ -1,0 +1,46 @@
+# donkercw.com
+
+Static site for Donker Cyber Works. There is no build step: what is in this
+folder is what GitHub Pages serves.
+
+| File | Page |
+|---|---|
+| `index.html` | Home |
+| `encryption.html` | Encryption readiness assessments |
+| `grc.html` | GRC artifact support |
+| `tools.html` | Tools |
+| `assets/site.css`, `assets/site.js` | Styles and script shared by every page |
+
+## Add a service
+
+A service is two things: a card on the home page, and its own page.
+
+### 1. Make the page
+
+1. Copy `grc.html` and give the copy a short name, for example `new-service.html`.
+2. Open the copy. Near the top, change the `<title>` and the `description`.
+3. Replace the text in each numbered section. Keep the sections in this order:
+   who it's for, what you get, how it works, what we need from you.
+4. Search for `subject=`. It appears twice. Change both to the new service name,
+   with `%20` in place of each space.
+5. "How it works" is set up for four steps. If the new service has five,
+   change `class="steps four"` to `class="steps"`.
+
+### 2. Add the card
+
+1. Open `index.html` and find `<div class="service-grid">`.
+2. Copy one whole `<article class="service">` block, down to its `</article>`.
+   Do not copy the featured one.
+3. Paste it where the card should appear.
+4. Change the title, the line under the title, the text, and the link.
+
+### 3. Add the menu link
+
+1. In every `.html` file, find `<nav id="nav"`.
+2. Add one line for the new page, for example:
+
+   ```html
+   <a href="new-service.html">New service</a>
+   ```
+
+3. On the new page only, move `aria-current="page"` from the GRC link to the new link.
