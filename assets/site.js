@@ -1,7 +1,7 @@
 /* ---------- Google Analytics 4 ----------
    Paste the Measurement ID from Google Analytics between the quotes,
    for example 'G-AB12CD34EF'. While it is empty, nothing is sent to Google. */
-const GA_MEASUREMENT_ID = '';
+const GA_MEASUREMENT_ID = 'G-ZFQET5KW6W';
 
 window.dataLayer = window.dataLayer || [];
 function gtag() { window.dataLayer.push(arguments); }
