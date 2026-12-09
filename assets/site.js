@@ -105,12 +105,48 @@ if (messageForm) {
 }
 
 /* ---------- State requirements (Encryption page) ----------
-   Add a state by adding an entry keyed by its name: [area, citation, description]. */
+   Add a state by adding an entry keyed by its name: [area, citation, description].
+   Leave the citation empty ('') for a row that has no statute to cite. */
+const noRadioLaw = ['Radio', '', 'No state law specific to radio encryption found as of December 2026. The FBI’s CJIS Security Policy still applies.'];
 const stateLaws = {
+  Arizona: [
+    noRadioLaw,
+    ['IT', 'A.R.S. 18-551 · 18-552', 'Breach notification law for businesses and government agencies. It applies only to data that was neither encrypted nor redacted. Affected residents must hear within 45 days. A breach touching more than 1,000 residents also goes to the Attorney General and the Arizona Department of Homeland Security.']
+  ],
   Colorado: [
     ['Radio', 'C.R.S. 24-6-502', 'A law enforcement agency that encrypts all of its radio communications must create a communications access policy, in collaboration with Colorado-based media outlets, that governs media access to its radio traffic.'],
     ['IT', 'C.R.S. 6-1-713.5 (businesses) · 24-73-102 (government)', 'Organizations holding Coloradans’ personal identifying information must maintain reasonable security procedures and practices appropriate to the information and the size of the organization.'],
     ['IT', 'C.R.S. 6-1-716 (businesses) · 24-73-103 (government)', 'Breach notification law. A breach of encrypted data still must be disclosed if the encryption key or other means to decrypt it was also taken. Notice to affected residents is due within 30 days.']
+  ],
+  Kansas: [
+    noRadioLaw,
+    ['IT', 'K.S.A. 50-6,139b', 'Anyone holding personal information owes it reasonable procedures and practices, and reasonable care to protect it.'],
+    ['IT', 'K.S.A. 75-7244 (government)', 'A significant cybersecurity incident at a state agency, county or city goes to the Kansas Information Security Office within 12 hours of discovery. The Kansas criminal justice information system has its own reporting rules for the agencies connected to it.'],
+    ['IT', 'K.S.A. 50-7a01 · 50-7a02', 'Breach notification law for businesses and for government bodies at every level. It does not reach information that was encrypted or redacted. Residents must be told as soon as possible, with no fixed number of days. A breach above 1,000 consumers adds a report to the nationwide consumer reporting agencies.']
+  ],
+  Nebraska: [
+    noRadioLaw,
+    ['IT', 'Neb. Rev. Stat. 87-808', 'The law expects reasonable security procedures and practices from anyone holding Nebraskans’ computerized personal information, scaled to the data’s sensitivity and the holder’s size. Contracts must pass the same duty to service providers.'],
+    ['IT', 'Neb. Rev. Stat. 87-802 · 87-803', 'Breach notification law that reaches government agencies as well as businesses. Encryption stops protecting an organization once the key is taken too. The Attorney General’s notice can’t come later than the residents’ notice, which is due as soon as possible and without unreasonable delay.']
+  ],
+  'New Mexico': [
+    noRadioLaw,
+    ['IT', 'NMSA 57-12C-4 · 57-12C-5', 'Reasonable security procedures and practices are the standard for anyone holding personal identifying information, and for the service providers they use.'],
+    ['IT', 'NMSA 57-12C-6 · 57-12C-10 · 57-12C-12', 'Breach notification law. Taking the key along with encrypted data still counts as a breach. The outer limit for telling residents is 45 calendar days after discovery, and a breach above 1,000 residents also goes to the Attorney General. State and local government in New Mexico sit outside this Act.']
+  ],
+  Oklahoma: [
+    noRadioLaw,
+    ['IT', '24 O.S. 161–166 · 74 O.S. 3113.1 (state agencies)', 'Breach notification law for businesses and government, amended effective January 1, 2026. Encryption gives no cover where the data was read in unencrypted form or the intruder had access to the key. Residents must be told without unreasonable delay. A breach above 500 people also requires a report to the Attorney General within 60 days of notifying them.']
+  ],
+  Utah: [
+    noRadioLaw,
+    ['IT', 'Utah Code 13-44-201 (businesses)', 'Reasonable procedures to protect personal information are the duty of any business operating in the state that keeps it.'],
+    ['IT', 'Utah Code 63A-19-101 et seq. (government)', 'Utah’s government bodies operate under a required privacy program. A breach reaching 500 or more people goes to the Utah Cyber Center and the Attorney General, and notice to the people affected is owed at any size.'],
+    ['IT', 'Utah Code 13-44-202 (non-government)', 'Breach notification law for non-government entities. Encryption, or another method that leaves the data unreadable, takes personal information outside the law. Notice to residents has no day count; it is due in the most expedient time possible without unreasonable delay. A breach of 500 or more residents adds reports to the Attorney General and the Utah Cyber Center.']
+  ],
+  Wyoming: [
+    noRadioLaw,
+    ['IT', 'W.S. 40-12-501 · 40-12-502', 'Breach notification law for individuals and commercial entities doing business in Wyoming. The statute names no exemption for encrypted data; it turns on whether data was redacted. Residents must be told as soon as possible and without unreasonable delay. Whether it reaches government bodies is not spelled out.']
   ]
 };
 const stateNames = 'Alabama|Alaska|Arizona|Arkansas|California|Colorado|Connecticut|Delaware|Florida|Georgia|Hawaii|Idaho|Illinois|Indiana|Iowa|Kansas|Kentucky|Louisiana|Maine|Maryland|Massachusetts|Michigan|Minnesota|Mississippi|Missouri|Montana|Nebraska|Nevada|New Hampshire|New Jersey|New Mexico|New York|North Carolina|North Dakota|Ohio|Oklahoma|Oregon|Pennsylvania|Rhode Island|South Carolina|South Dakota|Tennessee|Texas|Utah|Vermont|Virginia|Washington|West Virginia|Wisconsin|Wyoming'.split('|');
@@ -135,7 +171,9 @@ if (statePicker) {
     }
     for (const [area, citation, description] of stateLaws[state]) {
       const row = element('div', '', 'law-row');
-      row.append(element('small', area), element('b', citation), element('p', description));
+      row.append(element('small', area));
+      if (citation) row.append(element('b', citation));
+      row.append(element('p', description));
       panel.append(row);
     }
   }
